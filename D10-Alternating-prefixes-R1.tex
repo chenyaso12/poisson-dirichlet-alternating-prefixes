@@ -1,0 +1,415 @@
+\documentclass[UTF8,a4paper,zihao=-4]{ctexart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[left=28mm,right=28mm,top=26mm,bottom=27mm,headheight=16pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage{hyperref}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,pdftitle={泊松–狄利克雷分拆的隔位前缀与端点概率},pdfauthor={Pengcheng Chen}}
+\ctexset{section={name={},number=\arabic{section},format=\large\bfseries,beforeskip=3ex plus 1ex minus .5ex,afterskip=1.4ex},subsection={format=\normalsize\bfseries,beforeskip=2.2ex,afterskip=1ex}}
+\linespread{1.12}
+\setlength{\parskip}{0pt plus .4pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\proofname}{证明}
+\newtheoremstyle{paper}{7pt plus 2pt}{6pt plus 2pt}{\normalfont}{}{\bfseries}{}{.8em}{}
+\theoremstyle{paper}
+\newtheorem{thm}{定理}
+\newtheorem{prop}{命题}
+\newtheorem{lem}{引理}
+\newtheorem{cor}{推论}
+\newtheorem{impcor}{加强推论}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\startpaper}{\begin{center}\vspace*{1.2ex}{\LARGE\bfseries 泊松–狄利克雷分拆的隔位前缀与端点概率\par}\vspace{1.3ex}\end{center}}
+\newenvironment{summary}{\begin{list}{}{\setlength\leftmargin{1.5em}\setlength\rightmargin{1.5em}}\item\relax\small\textbf{摘要}\quad}{\end{list}\vspace{.5ex}}
+\makeatletter
+\def\ps@review{\def\@oddhead{\vbox{\hbox to\textwidth{\small\songti 泊松–狄利克雷分拆的隔位前缀与端点概率\hfil\thepage}\vskip 3pt\hrule height .35pt}}\let\@evenhead\@oddhead\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{review}
+\allowdisplaybreaks[2]
+\widowpenalty=8500
+\clubpenalty=8500
+\raggedbottom
+
+\newcommand{\PD}{\mathrm{PD}}
+\newcommand{\EE}{\mathsf E}
+\newcommand{\OO}{\mathsf O}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\mass}[1]{\lVert #1\rVert}
+\begin{document}
+\thispagestyle{plain}
+\startpaper
+\begin{center}Pengcheng Chen\\[.4ex]1 January 2027\end{center}
+\begin{summary}
+设 $(p_i)$ 是降序的 $\PD(1)$ 随机分拆，$B$ 是奇数位置上 $\sum_{j<i}p_j+3p_i$ 的上确界。我们证明，当 $v\downarrow0$ 时，
+$\Prob((2B)^{-1}>1/2-v)=4v^2/(1-\e^{-\gamma}-\e^{-2\gamma}/4)+O(v^{2+\epsilon})$，
+其中 $\epsilon>0$。从小点向大点扫描，将两种交替条件的成功概率表示为两个出口的时间密度。在高度 2 处更新，用一对实积分求得倾斜后的平均返回时间，同时得到交换奇偶规则后的逐点估计。另在高度 3 处用周期占用测度核算主常数。
+
+\smallskip\noindent\textbf{关键词}\quad 泊松–狄利克雷分布，尺度不变泊松过程，更新测度，端点概率
+\end{summary}
+
+\section{隔位条件与主要结果}
+在 $(0,1]$ 上取强度 $\dd x/x$ 的泊松点过程，按降序写成 $x_1>x_2>\cdots$，记 $S=\sum_i x_i$。在 $S\le1$ 的条件下，$p_i=x_i/S$ 构成单参数泊松–狄利克雷分拆 $\PD(1)$，即双参数记法中的 $\PD(0,1)$，见 Arratia、Barbour 与 Tavaré \cite[推论 3.1，式 (3.3)、(3.4)]{ABT}。定义
+\[
+ B=\sup_{i\ {\rm odd}}\left(\sum_{j<i}p_j+3p_i\right),
+ \qquad \Theta=\frac1{2B},\qquad
+ F(v)=\Prob(\Theta>1/2-v\mid S\le1).
+\]
+前缀和趋于 1 且 $p_i\to0$，故 $1\le B\le3$。因而 $1/6\le\Theta\le1/2$。下述渐近式同时表明 $1/2$ 确为分布的右端点。记 $\gamma$ 为欧拉常数，令
+\[
+ c=\e^{-\gamma},\qquad K=(1-c-c^2/4)^{-1}.
+\]
+\begin{thm}\label{thm:tail}
+存在常数 $\epsilon>0$，使得
+\begin{equation}\label{eq:tail}
+ F(v)=4Kv^2+O(v^{2+\epsilon})\qquad(v\downarrow0).
+\end{equation}
+特别地，$4K=11.1194096342770085\ldots$。
+\end{thm}
+
+把随机分拆乘以 $s=\e^w-1>0$，写 $u_i=sp_i$ 和 $a_i=\sum_{j>i}u_j$。在位置 $i$，称 $2u_i\le1+a_i$ 为强条件，$u_i\le1+a_i$ 为弱条件。记从最大点起强、弱交替时全部通过的概率为 $f(w)$，从弱、强起交替时为 $g(w)$。这里使用 $\PD(1)$ 的概率律，令 $f(0)=g(0)=1$。两概率随 $w$ 非增。若上一枚通过强条件，则
+$2u_i\le2u_{i-1}\le1+u_i+a_i$，故紧随强条件的弱条件自动成立。于是 $f$ 只需检查奇数位，$g$ 还须在最大点检查一次弱条件，再检查偶数位。
+
+\begin{thm}\label{thm:both}
+当 $w\to\infty$ 时，对某个共同的 $\epsilon>0$ 有
+\begin{equation}\label{eq:both}
+ f(w)=K\e^{-2w}+O(\e^{-(2+\epsilon)w}),\qquad
+ g(w)=2K\e^{-2w}+O(\e^{-(2+\epsilon)w}).
+\end{equation}
+\end{thm}
+
+定理 \ref{thm:tail} 由 $f(w)=F(\e^{-w}/2)$ 得到。事实上
+$B-1=\sup_{i\ {\rm odd}}(2p_i-\sum_{j>i}p_j)$，强条件的归一化松弛量为 $1/s$，而 $(2B)^{-1}>(1-\e^{-w})/2$ 等价于 $B-1<1/s$。正松弛处的等号概率为零，证明见下节。
+
+对固定 $s$，失败必有 $2sp_i>1$，故只须检查 $i<2s$。当 $s$ 增大时没有统一的有限截断。例如取 $s=n\ge3$，前 $n$ 枚各接近 $1/n$，尾部总量充分小。奇数 $n$ 对 $f$、偶数 $n$ 对 $g$，第一处失败均在第 $n$ 枚。前面的强检位置至少还余两枚大点，故有严格余量。这种邻域有正概率，因可在 $1/(2n)$ 的小邻域内恰放 $n$ 枚点，禁止其他超过足够小界限的点，并令其下总量很小。最后一项由期望界和独立增量保证，且可保持 $S<1$。Handa \cite[定理 2.1、定理 5.4]{Handa} 给出了相关函数和前 $m$ 个降序点的联合密度，后者可将每个固定 $s$ 的问题写为有限维积分。这里要在 $s\to\infty$ 时求出主常数，并控制逐点误差。
+
+这类条件可从线性筛的标准支撑看出 \cite[式 (3.1)]{LS}。取 $X>1$，筛水平 $D=X^{1/2}$，令平方自由数 $d=q_1\cdots q_k>1$ 的素因子严格递减。写 $p_i=\log q_i/\log d$，将 $B$ 的上确界限于这 $k$ 枚。在上筛支撑中，每个奇数位置要求 $q_1\cdots q_{i-1}q_i^3\le D$，等价于 $\log d/\log X\le1/(2B)$。首项已蕴含 $q_1^2\le D$。在下筛支撑中，交换奇偶后仍须另加 $q_1^2\le D$，对应 $g$ 中的首个弱条件。该对应仅说明前缀统计量的来源，本文没有将连续端点估计移用于整数样本。
+
+\section{总量与两类出口}\label{sec:exits}
+\subsection{尺度条件化}
+未条件化时 $\E S=1,\ \E S^2=3/2$，且 $S$ 有任意正指数矩。由泊松过程的 Laplace 泛函，
+\[
+ E(t)=\int_0^t(1-\e^{-u})\,\frac{\dd u}{u},\qquad
+ \psi(t)=\E\e^{-tS}=\exp(-E(t)).
+\]
+对 $0<a\le1$，事件 $S\le a$ 强制 $(a,1]$ 无点，该段无点的概率为 $a$，其余点除以 $a$ 后恢复原分布。把任意归一分拆事件一同保留，便得 $S$ 在 $(0,1]$ 上密度恒为 $\Prob(S\le1)$，且在 $S\le1$ 下独立于归一分拆。因此 $\lim_{t\to\infty}t\psi(t)=\Prob(S\le1)$。另一方面，
+\[
+ H_n=\sum_{k=1}^n\frac1k
+ =\int_0^n(1-(1-u/n)^n)\,\frac{\dd u}u .
+\]
+与 $E(n)$ 作差后，被积函数在 $(0,1)$ 上由 1 控制，在 $(1,n)$ 上由 $\e^{-u}/u$ 控制。支配收敛及单调夹逼给 $E(t)-\log t\to\gamma$，故上述密度为 $c$。放大到 $(0,T]$ 后，在总量 $0<s<T$ 上，联合测度为 $(c/T)\dd s$ 乘 $\PD(1)$ 的分拆律。
+
+也可由相关函数直接确认这里的归一分拆律。对 $(0,1]$ 中有序互异的 $k$ 个点 $u_1,\dots,u_k$，应用泊松多点公式 \cite[式 (1.9)、(1.10)]{Last}。记余下总量为 $r$。限于 $s=r+\sum u_j\le1$，所得测度是 $c\dd r\prod_j\dd u_j/u_j$。换为 $u_j=sv_j,\ r=s(1-\sum v_j)$，Jacobi 行列式的绝对值为 $s^k$。积分掉 $0<s<1$ 并除以 $c$，得条件相关测度
+\[
+ \ind_{\{\sum v_j<1\}}\prod_{j=1}^k\frac{\dd v_j}{v_j}\qquad (v_j>0).
+\]
+这恰为 \cite[式 (2.3)]{Handa} 在参数 $(0,1)$ 的取值。每个 $[a,1]$（$0<a<1$）内至多有 $\lfloor1/a\rfloor$ 个点，故任意有限个互不相交子区间的计数有多项式概率母函数，其在全 1 处的各阶导数由这些相关测度确定。令 $a\downarrow0$ 即确定整个点过程。
+
+最大点分解给 $S\overset{\rm d}=V(1+S')$，其中 $V$ 在 $(0,1)$ 均匀，$S'$ 为 $S$ 的独立副本。故 $S$ 有密度。给定 $x_i$ 及更大的点后，小于 $x_i$ 的总量分布为 $x_i S'$，这也可由对数坐标的独立指数间隔看出。记下方总量 $r_i=\sum_{j>i}x_j$。对固定松弛量 $\lambda>0$，规则取等号即 $b x_i-r_i=\lambda(\sum_{j\le i}x_j+r_i)$，其中 $b=1$ 或 $2$。这唯一决定 $r_i$，故等号在原法及条件 $S\le1$ 下均为零概率事件。各候选差都趋于 0，正的上确界只能在有限位置达到，故可对位置取可数并。这证明了所用的连续性和严格不等号的替换。
+
+\subsection{升序扫描}
+把点过程延伸到 $(0,\infty)$，记为 $\mathcal X$。从 $x=1/2$ 起向上扫描，时间为 $t=\log(2x)$，高度为
+\[
+ Y_t=\frac{1+\sum_{p\in\mathcal X,\ p\le x}p}{x}.
+\]
+初始高度 $2+S'$ 用未条件化的副本，且独立于上方点列。所有不超过 $1/2$ 的点自动通过。点间 $\dot Y=-Y$，速率为 1 的到点使高度增加 1 并翻转相位。相位 $\EE$ 表示下一点弱检，$\OO$ 表示下一点强检。各自的阈值为 $b_{\EE}=1,b_{\OO}=2$。若连续下降至本相位阈值即退出。在边界恰好跳跃的概率为零。
+
+以两种初相位各运行一次，将两种初始概率测度\emph{相加}。记从相位 $i$ 的阈值退出的时间测度为 $R_i$，只计有限退出时间。对任意有限上限 $T>1/2$，$(1/2,T]$ 中只有有限枚点。给定通过时所需的终相位，向下按这些点的数目翻转，初相位唯一。下方无穷多枚点在两种规则下都自动通过，无须对它们的数目取奇偶。上方无点时初相位就是终相位。因此每个成功配置只计一次。
+
+\begin{lem}\label{lem:exit}
+在 $w>0$ 上有测度恒等式
+\begin{equation}\label{eq:exit}
+ R_{\EE}(\dd(w+\log2))=c f(w)\dd w,\qquad
+ R_{\OO}(\dd w)=2c g(w)\dd w .
+\end{equation}
+\end{lem}
+\begin{proof}
+在任意有界的正总量区间中，固定 $T$ 大于所有 $1+s$。若以相位 $i$ 退出且从退出位置到 $T$ 不再有点，则 $(0,T]$ 上总量为 $s$ 时退出位置为 $x=(1+s)/b_i$。相位 $\EE$ 对应最大点强检，$\OO$ 对应最大点弱检。反过来，在点 $p>1/2$ 处，若跳前相位是 $j$，通过条件恰为 $b_j p\le 1+\sum_{q<p}q$，即 $Y_{t-}\ge b_j$。成功点列在每次跳前都满足门槛，因段内严格下降，此前不会退出，且最大点强检时 $3u_1\le1+s$，弱检时 $2u_1\le1+s$，保证上述退出位置在最大点之后。若没有上方点，初态直接下降到阈值，结论相同。
+
+记退出时间为 $\sigma$，退出位置为 $X_\sigma=\e^\sigma/2$。令 $f_{\EE}=f,\ f_{\OO}=g$。对有界 Borel 集 $C\subset(0,\infty)$，取 $T>1+\sup C$。$\sigma$ 是停止时刻，在 $b_i X_\sigma-1\in C$ 上有 $X_\sigma<T$，由强 Markov 性，退出后直至 $T$ 无点的条件概率为 $X_\sigma/T$。由上述对应和总量密度，
+\[
+ \sum_{j\in\{\EE,\OO\}}\E_j\!\left[
+   \ind_{\{\sigma<\infty,\,i_\sigma=i,\,b_iX_\sigma-1\in C\}}\frac{X_\sigma}{T}\right]
+  =\frac{c}{T}\int_C f_i(\log(1+s))\dd s ,
+\]
+其中 $\E_j$ 的初高度均为 $2+S'$，只在有限退出路径上计算括号内的量。写成测度即
+\[
+ \frac{x}{T}R_i(\dd t)=\frac{c}{T}f_i(w)\dd s,\qquad t=w+\log(2/b_i).
+\]
+用 $\dd s=(1+s)\dd w$ 即得 \eqref{eq:exit}。对任意有界区间均成立，故覆盖整个正半轴。又因退出时 $x\ge1/b_i$，$\EE$ 不可能在 $\log2$ 前退出，$\OO$ 不可能在 0 前退出。两端点取等都要求起始下方总量为零，概率为零。
+\end{proof}
+
+\section{高度 2 的返回与均时}\label{sec:two}
+\subsection{停止时间与指数倾斜}
+从上方下降到高度 2 时，若处于 $\OO$ 就退出，若处于 $\EE$ 则从 $(\EE,2)$ 开始一轮。从这里出发，若 $\log2$ 时间内无跳，则以 $\EE$ 在 1 退出，概率为 $1/2$。若先跳，跳后高度在 $(2,3)$，在再次下降至 2 前两个阈值都不可达，因而可以自由运动至首达 2，届时或以 $\OO$ 退出，或以 $\EE$ 返回。一轮必须耗去正时间。更新性来自泊松过程的强 Markov 性。
+
+在各自阈值以上，原过程的生成元是
+\[
+ (\LL h)_i(y)=-y h_i'(y)+h_j(y+1)-h_i(y),\qquad j\ne i.
+\]
+设 $A(y)=y^2-2y+1/2$，
+\begin{equation}\label{eq:h}
+ h_{\EE}(y)=A(y)+1/2=(y-1)^2,\qquad
+ h_{\OO}(y)=A(y)-1/2=y(y-2).
+\end{equation}
+则 $(\LL+2)h=0$，$h_{\EE}(2)=1$，两个出口的 $h$ 值均为零。
+
+先验证停止等式所需的矩。对 $y\ge2$，令 $H$ 为自由运动从 $y$ 下降至 2 的时间，$y=2$ 时 $H=0$。取两相位相同的
+$V(y)=y^3-12+20A(y)\ge6$。写 $r=y-2$，直接展开得
+\[
+ (\LL+2.01)V=-12.94+3.52r-2.74r^2-0.99r^3<0\qquad(r\ge0).
+\]
+令 $T_n$ 为第 $n$ 跳的时刻，$\sigma=H\wedge t\wedge T_n$。由于 $3.52r-2.74r^2\le3.52^2/(4\cdot2.74)$，上式确为负。由停止的生成元公式，
+\[
+ 6\E_y\e^{2.01\sigma}\le \E_y[\e^{2.01\sigma}V(Y_\sigma)]\le V(y).
+\]
+先令 $n\to\infty$ 再令 $t\to\infty$，由单调收敛得
+$\E_y\e^{2.01H}\le V(y)/6$。初态的 $V$ 期望有限。单轮中首次等待不超过 $\log2$，若发生跳跃，跳后高度至多为 3。故首达时间及单轮时间均有 $2.01$ 阶指数矩。每轮至少有 $1/2$ 的概率退出，故原过程几乎必然退出。
+
+下文各停止等式只对首次到达或单轮停止时间 $\sigma_*$ 使用。由 $Y_t\le y+N_t$（$N_t$ 是速率 1 的泊松计数），固定时间可去掉跳数截断。对任一固定次数 $m$ 和 $p>201$，由 Hölder 不等式及指数矩，
+\[
+ \E[\e^{2t}(1+t)(1+Y_t^m)\ind_{\{\sigma_*>t\}}]
+ \ll (1+t)^{m+1}\exp\{[2-2.01(1-1/p)]t\}=o(1).
+\]
+这里可用自由过程延拓，初态具有各阶矩。停止高度只能为 1 或 2，已停部分由常数乘 $(1+\sigma_*)\e^{2\sigma_*}$ 控制。这就允许对下文至多多项式增长的函数去掉时间截断。
+
+用 $\e^{2t}$ 乘时间测度。记首达高度 2 时在相位 $\EE,\OO$ 的加权测度为 $\eta_{\EE},\eta_{\OO}$，仍按两初态相加。单轮时间记为 $\tau_2$，其返回、两种退出分别给加权测度 $P,Q_{\EE},Q_{\OO}$。例如
+\[
+ P(C)=\E_{\EE,2}\!\left[\e^{2\tau_2}\ind_{\{\tau_2\in C,\ \text{本轮返回}\}}\right].
+\]
+其余用相应终态事件定义。所有这些加权测度都有正指数矩。记 $\mass{\nu}$ 为正测度总质量。对 $\e^{2t}h_{i_t}(Y_t)$ 先在首达时、再在一轮末停止，得到
+\begin{equation}\label{eq:masses}
+ \mass{\eta_{\EE}}=\E[2A(2+S')]=8,\quad
+ \mass P=1,\quad Q_{\EE}=2\delta_{\log2},\quad \mass{Q_{\OO}}=2 .
+\end{equation}
+前两式只用到两个出口的 $h$ 值为零而返回点的 $h$ 值为 1，且 $2A(2+S')=1+4S'+2(S')^2$。最后两个等式中，前者由无跳事件给出。后者用同样满足 $(\LL+2)h=0$ 的常向量 $(1,-1)$ 停止，得到 $1=\mass P+\mass{Q_{\EE}}-\mass{Q_{\OO}}$。同一符号向量在首达时停止亦给出 $\mass{\eta_{\OO}}=\mass{\eta_{\EE}}=8$，因为两初态的起始符号之和为零。
+
+返回至少需两跳，$2\e^{\tau_2}=2+\sum_j\e^{t_j}$ 给出返回时 $\tau_2\ge\log2$。$P$ 具有非零的绝对连续分量。取两次跳跃 $0<t_1<t_2$ 都在充分短的初始区间内，其后无跳直至返回。返回时间为
+$\log((2+\e^{t_1}+\e^{t_2})/2)$，对 $t_2$ 的偏导严格为正，而这部分事件的时间对有正密度。
+
+\subsection{实积分解与平均返回时间}
+\begin{prop}\label{prop:mu}
+返回概率测度 $P$ 的均值为
+\begin{equation}\label{eq:mu}
+ \mu_2=\int tP(\dd t)=4/c-4-c .
+\end{equation}
+\end{prop}
+\begin{proof}
+为对返回时间计一次权，求解 $(\LL+2)D=-h$。对 $y\ge1$ 置
+\begin{align*}
+ J(y)&=-2\int_0^\infty
+ \frac{\exp(-yt+E(t))-1-(1-y)t-\tfrac12 A(y)t^2\ind_{t\le1}}{t^3}\dd t,\\
+ L(y)&=\E\log(y+S),\qquad T_\pm u(y)=-yu'(y)+u(y)\pm u(y+1).
+\end{align*}
+在零点减去了二阶 Taylor 多项式，余项为 $O((1+y)^3t^3)$，这由 $E(t)\le t$ 及其前三阶导数在 $[0,1]$ 有界得到。对 $y$ 求导时，分子在 $0<t\le1$ 仍为 $O((1+y)^2 t^3)$，因为 $\partial_y\exp(-yt+E(t))=-t\exp(-yt+E(t))$。在 $t>1$ 只减去一次多项式，且 $\exp(-yt+E(t))\le1$。故两端皆可积，局部可对 $y$ 求导，$J,J'$ 至多多项式增长。我们有
+\begin{equation}\label{eq:JL}
+ T_+J=-A,\qquad T_-L=-1.
+\end{equation}
+事实上，写 $G=\exp(-yt+E(t))$，则 $T_+G=(2-t\partial_t)G$。常数及一次减项也满足这个对应，且 $T_+A=0$。令 $R=G-1-(1-y)t$，则作用后积分中的函数为 $-(R/t^2)'$，其积分为 $A(y)/2$。这里没有对截断指示求导。第二式用 $L'(y)=\int_0^\infty \e^{-yt}\psi(t)\dd t$ 和 $\psi'(t)=-(1-\e^{-t})\psi(t)/t$ 得
+\[
+ L(y+1)-L(y)=-\int_0^\infty \e^{-yt}\psi'(t)\dd t=1-yL'(y).
+\]
+于是令
+\[
+ D_{\EE,\OO}(y)=J(y)\ \pm\ \left(J(2)+\tfrac12(L(y)-L(2))\right)
+\]
+其中上号为 $\EE$。由 \eqref{eq:JL} 得所需方程及 $D_{\OO}(2)=0$。因此 $(\partial_t+\LL)\{\e^{2t}(D+t h)\}=0$。对
+$\e^{2t}(D_{i_t}(Y_t)+t h_{i_t}(Y_t))$ 在一轮末停止，返回部分的 $D_{\EE}(2)$ 因 $\mass P=1$ 与初值相消。只余
+\begin{equation}\label{eq:der}
+ \mu_2=-2D_{\EE}(1)=-2(J(1)+J(2))-(L(1)-L(2)).
+\end{equation}
+在 $J(1)+J(2)$ 中，二次减项抵消。去掉外因子 $-2$ 后，被积函数的原函数为
+\[
+ -\frac{\e^{-t+E(t)}}{t^2}+\frac{\e^{E(t)}}t+\frac1{t^2}-\frac1t .
+\]
+由 $E(t)=t-t^2/4+O(t^3)$ 以及 $t\psi(t)\to c$，其在 $0+$ 与 $+\infty$ 的极限分别为 $5/4$ 和 $1/c$，故 $J(1)+J(2)=-2(1/c-5/4)$。另一方面，因 $(t\psi(t))'=\e^{-t}\psi(t)$，有 $L(1)-L(2)=-1+L'(1)=-1+c$。代回 \eqref{eq:der} 即得 \eqref{eq:mu}。
+\end{proof}
+
+\section{从更新测度到逐点余项}
+下述引理说明如何由竖带内的单极点得到所需的局部估计。对测度 $\nu$ 记 $\widehat\nu(z)=\int\e^{-zt}\nu(\dd t)$，$*$ 表示卷积。
+
+\begin{lem}\label{lem:renew}
+设 $P$ 是正半轴上的概率测度，有非零绝对连续分量，均值为 $\mu$。设 $\eta,Q,\nu_0$ 为非负有限测度，均支撑于 $[0,\infty)$。这四个测度都有某个正指数矩。若
+\[
+ \nu=\nu_0+\eta*\left(\sum_{j\ge0}P^{*j}\right)*Q
+\]
+在充分大的 $t$ 上有连续密度 $u(t)$，且 $\e^{-2t}u(t)$ 非增，则对某个 $\epsilon>0$，
+\[
+ u(t)=\mass{\eta}\mass Q/\mu+O(\e^{-\epsilon t}).
+\]
+这里 $P^{*0}$ 为零点单位质量。
+\end{lem}
+\begin{proof}
+在正实部半平面有 $\widehat\nu=\widehat{\nu_0}+\widehat\eta\,\widehat Q/(1-\widehat P)$。绝对连续分量使 $|\widehat P(i\xi)|<1$ 对 $\xi\ne0$ 成立。若该分量的质量为 $\rho>0$，由 Riemann--Lebesgue 引理，其余部分给出 $\limsup_{|\xi|\to\infty}|\widehat P(i\xi)|\le1-\rho$。又
+\[
+ |\widehat P(a+i\xi)-\widehat P(i\xi)|
+ \le |a|\int t\e^{|a|t}P(\dd t).
+\]
+由指数矩、紧性及 $1-\widehat P(z)=\mu z+O(z^2)$，存在 $b>0$，在 $|\Re z|\le b$ 中只有零点处可能出现简单极点，留数 $m=\mass\eta\mass Q/\mu$，远离原点时一致有界。
+
+取支撑于 $(0,1)$、积分为 1 的非负光滑核，使用其缩放 $k_h(t)=h^{-1}k(t/h)$ 及反射，$0<h\le1$。分部积分两次，其变换在上述带内均为
+$O(\min(1,h^{-2}|\Im z|^{-2}))$。因 $\e^{-bt}\nu(\dd t)$ 有限，在 $\Re z=b$ 上可反演卷积。先对每个固定的 $h$ 将直线移至 $-b$。水平边趋于零，核的变换在零点等于 1，且沿新竖线的绝对积分为 $O(1/h)$，常数与 $h$ 无关。因此左右两平均均为 $m+O(\e^{-bt}/h)$。
+由单调性，左平均至少为 $\e^{-2h}u(t)$，右平均至多为 $\e^{2h}u(t)$。夹逼得
+$u(t)=m+O(h+\e^{-bt}/h)$，取 $h=\e^{-bt/2}$ 即可。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:both} 的证明]
+记 $\widetilde R_i(\dd t)=\e^{2t}R_i(\dd t)$。按首次到达 2 和后续的完整轮数分解，得
+\begin{align*}
+ \widetilde R_{\EE}&=\eta_{\EE}*\sum_{j\ge0}P^{*j}*Q_{\EE},\\
+ \widetilde R_{\OO}&=\eta_{\OO}+\eta_{\EE}*\sum_{j\ge0}P^{*j}*Q_{\OO}.
+\end{align*}
+每轮的返回时间至少为 $\log2$，和局部有限。由 \eqref{eq:exit}，在 $t>\log2$ 上，两密度乘 $\e^{-2t}$ 后分别为 $cf(t-\log2)$ 和 $2cg(t)$，均连续且非增。这正是引理的尾部条件。$\EE$ 出口在 $0<t<\log2$ 上无质量，故不要求跨越 $\log2$ 的单调性。引理 \ref{lem:renew} 与 \eqref{eq:masses} 给两密度相同的极限 $16/\mu_2$，误差为 $O(\e^{-\epsilon t})$。对第一式在 $t=w+\log2$ 取值，对第二式在 $t=w$ 取值，得到
+\[
+ \e^{2w} f(w)=\frac4{c\mu_2}+O(\e^{-\epsilon w}),\qquad
+ \e^{2w} g(w)=\frac8{c\mu_2}+O(\e^{-\epsilon w}).
+\]
+代入 \eqref{eq:mu} 即得 \eqref{eq:both}，从而也证明了定理 \ref{thm:tail}。指数矩只保证解析延拓的初始范围，$\epsilon$ 的取值还依赖竖带内其他零点与虚轴的距离。
+\end{proof}
+
+\section{高度 3 的周期占用测度}\label{sec:three}
+本节从另一个返回状态计算常数，不用第 \ref{sec:two} 节的实积分 $J$。仍用 \eqref{eq:h}，各函数在本相位阈值及以下置零。下文只在 $\EE$ 相位记录从上方连续经过高度 3 的时刻。$\OO$ 相位经过同一高度时不更新。从 $(\EE,3)$ 出发，初始时刻不算返回。
+
+\subsection{变换后的轨迹}
+设初始相位为 $i$，高度为 $y>b_i$。将等待时间的指数比 $u=\exp(-\text{等待时间})$ 从原来的均匀律改为密度
+\begin{equation}\label{eq:htrans}
+ \frac{u^{-2}h_j(1+uy)}{h_i(y)}\ind_{b_i/y<u<1},\qquad j\ne i.
+\end{equation}
+跳后状态为 $(j,1+uy)$。两相位的分子依次为 $y^2-u^{-2}$ 和 $y^2$，直接积分归一。记新法为 $\Prob^h$。在时间 $a$ 前不跳的概率为 $\e^a h_i(y\e^{-a})/h_i(y)$，故在段内可按当前高度重启。乘各跳似然比以及末段不跳的概率比，在存活路径上得到
+\begin{equation}\label{eq:path}
+ \frac{\dd\Prob^h}{\dd\Prob}\bigg|_t
+   =\e^{2t}h_{i_t}(Y_t)/h_i(y).
+\end{equation}
+对第 $n$ 跳截停，同样的乘积给出它在 $t$ 以前发生的概率至多为
+$\e^{2t}(y+n)^2\Prob(N_t\ge n)/h_i(y)$，趋于零，故无爆炸。
+
+从 $(\EE,y)$ 出发，第一跳前高度 $q$、第二跳后高度 $z$ 由 \eqref{eq:htrans} 换元给出联合密度
+\begin{equation}\label{eq:pair}
+ \frac{y}{(y-1)^2}\frac{q+1}{q^2}\dd q\dd z,\qquad
+ 1<q<y,\quad 3<z<q+2 .
+\end{equation}
+当 $y>3$ 时，只有 $q>3$ 才会在返回前完成这一对跳。相应次概率算子记为 $K'$。对 $V(y)=y$，由给定 $q$ 时 $z$ 的均值 $(q+5)/2$，
+\[
+ \frac{K'V(y)}y\le\frac{(y-3)(y+5)}{2(y-1)^2}\le\frac34 .
+\]
+第二个不等式化为 $(y-5)^2+8\ge0$。故从 $y>3$ 起算，返回前完成至少 $n$ 对的概率至多为 $(y/3)(3/4)^n$。从 3 重新出发时先做一整对，随后高度不超过 5。每对跳的耗时为
+\[
+ \log(y/z)+\log(1+1/q)+\log(z/(z-1)).
+\]
+后两项之和不超过 $\log3$，首项在各对之间和最后下行段相消。因此周期长 $\tau_3$ 和周期内跳数都有正指数矩。恰一对跳后无跳返回的条件概率为 $4z/[3(z-1)^2]$。此时加上末段的 $\log(z/3)$，周期长对 $z$ 的偏导为 $-1/(z(z-1))<0$，故返回律 $P_3$ 有非零绝对连续分量。
+
+从 $2+S'$ 出发，初相位 $\OO$ 时先跳一次便到 $\EE$ 且高度大于 3。若初相位 $\EE$ 且高度低于 3，则先跳两次。其余情形直接应用上界。每段等待至多为 $\log(y/b_i)$，从 $y>3$ 到首达的时间至多为 $\log(y/3)+n\log3$，其中 $n$ 表示这段时间内完成的跳跃对的个数。明确记
+\[
+ T_3=\inf\{t>0:i_t=\EE,\ Y_t=3\},\qquad
+ \eta_3(C)=\sum_{i\in\{\EE,\OO\}}\E\!\left[h_i(2+S')\Prob^h_{i,2+S'}(T_3\in C)\right].
+\]
+几何尾界与 $S'$ 的矩保证 $\eta_3$ 有正指数矩。由 \eqref{eq:masses} 中初态的同一计算，$\mass{\eta_3}=8$。
+
+\subsection{由末段生存恢复测度}
+在原来的单位区间上令
+$D=\sup_{i\ {\rm odd}}(2x_i-\sum_{j>i}x_j)$。给定 $0<\delta<2$，从 $\delta/2$ 扫描至 1，把高度分子中的 1 换成 $\delta$，则时间长为 $L=\log(2/\delta)$，初始分布及动力学不变。取区间 $I\subset(1,3)$ 且 $\inf I>3\e^{-L}$。事件 $D\le\delta,\ S+\delta\in I$ 对应于两初态中存活且以 $\EE$ 结束的路径。若 $\OO$ 已降到 2，下一点必失败或终相位不符。若 $\EE$ 降到 1，则再跳会落到 $\OO$ 的阈值以下，不跳又与终高度大于 1 矛盾。
+
+记 $\UU_3=\eta_3*\sum_{j\ge0}P_3^{*j}$。每次跳回 $\EE$ 的高度都大于 3，从 3 以下开始而一直未跳的轨迹也被 $\inf I>3\e^{-L}$ 排除。故终点落在 $I$ 时，必有最后一次下穿 3 的时刻 $t$，之后无跳，终高度 $y=3\e^{t-L}$。在新法下，末段生存因子为 $\e^{L-t}h_{\EE}(y)/4$。换回原法时，\eqref{eq:path} 给出因子 $\e^{-2L}/h_{\EE}(y)$，初态的 $h$ 权已计入 $\eta_3$。末次下穿的分解互不相交，且 $\e^{-2L}/4=\delta^2/16$，故
+\begin{equation}\label{eq:last}
+ \Prob(D\le\delta,\ S+\delta\in I)
+   =\frac{\delta^2}{16}\int_{3\e^{t-L}\in I}\e^{L-t}\UU_3(\dd t).
+\end{equation}
+将点过程扩至 $(0,3]$。同一事件在扩大后的过程中要求 $3x_1\le S+\delta<3$，所以新增段必为空，概率因子为 $1/3$。对 $y\in I$，$y>3\e^{-L}=3\delta/2$，所以 $s=y-\delta\in(0,3)$。扩大后该段总量密度为 $c/3$，且 $D\le\delta$ 等价于 $B-1\le\delta/s$，给出条件概率 $F(\delta/(2y))$。两个 $1/3$ 因子相消，故 \eqref{eq:last} 左端等于 $c\int_I F(\delta/(2y))\dd y$。用 $\dd y=y\dd t$，对每个 $t>0$ 选 $t<L<t+\log3$ 并在其邻域比较，得到
+\begin{equation}\label{eq:uid}
+ \UU_3(\dd t)=12c\,\e^{2t}F(\e^{-t}/3)\dd t\qquad(t>0).
+\end{equation}
+这一步保留了总量密度，未对概率的渐近式求导。
+
+\subsection{周期均时的第二次计算}
+记 $\mu_3=\E^h_{\EE,3}\tau_3$。取一个周期的占用测度及其加权密度
+\[
+ \pi_i(I)=\E^h_{\EE,3}\int_0^{\tau_3}\ind_{\{i_t=i,\ Y_t\in I\}}\dd t,\qquad
+ d_i(y)\dd y=\frac4{3 h_i(y)}\pi_i(\dd y)\quad(y>b_i).
+\]
+这里 $\sum_i\mass{\pi_i}=\mu_3$，未除以周期均时。由段内不跳概率，从高度 $Y$ 开始的一段对占用密度的条件贡献为
+$Yh_i(y)/(h_i(Y)y^2)$，限于 $b_i<y<Y$。首段以外的 $\EE$ 段到 3 即停止，故只在 $y>3$ 给出贡献。因此 $1<y<3$ 时仅有周期首段贡献 $\EE$，给 $d_{\EE}(y)=1/y^2$。
+
+所有 $\EE$ 段起点 $Y\ge3$，$Y/h_{\EE}(Y)\le3/4$。由 \eqref{eq:pair}，下一 $\OO$ 段的起点因子 $(q+1)/h_{\OO}(q+1)$ 连同到达该段的概率，其条件期望至多为
+\[
+ \frac{Y}{h_{\EE}(Y)}\int_1^Y\frac{q+1}{q^2}\dd q=O(1).
+\]
+第 $n$ 对的高度至多 $3+2n$，到达概率几何衰减，所以 $d_i$ 有任意阶矩，阈值附近也有界。
+
+对紧支撑在各阈值以上的光滑函数 $\phi_i$，变换后的生成元作用于 $\phi_i/h_i$ 的结果为
+$(-y\phi_i'+\phi_i+\phi_j(y+1))/h_i$。延拓 $\phi_i/h_i$ 使之在阈值附近为零。先在时间或跳数达到 $n$，或距本相位阈值降至 $1/n$ 时截停，取最早者，再令各截断消失。一个周期内跳数几乎必然有限，且每段终点与本相位阈值距离为正。试验函数有界，生成元项按上段的 $d_i$ 估计绝对可积。故可用支配收敛，在一周期上积分取期望，因首尾相同所得为零。故在各自开区间上 $y d_i'+2d_i=-d_j(y-1)$，其中阈值以下补零。于是 $y^2d_i$ 局部绝对连续，在 3 处无额外源，且存在阈值右迹。在全线上以分布意义写成
+\begin{equation}\label{eq:bal}
+ y d_i'+2d_i+d_j(y-1)=b_i d_i(b_i+)\delta_{b_i}.
+\end{equation}
+用在 $[0,R]$ 上等于 1、在 $[2R,\infty)$ 上为零、导数为 $O(1/R)$ 的光滑截断，再令 $R\to\infty$。由可积性，两个方程积分后的左端均为 $\int(d_{\EE}+d_{\OO})$。$\EE$ 的边界源为 1，故 $2d_{\OO}(2+)=1$。
+
+令 $A_0,H_0$ 分别为 $d_{\EE}+d_{\OO},d_{\EE}-d_{\OO}$ 的 Laplace 变换。对 \eqref{eq:bal} 作变换得
+\[
+ -t A_0'+(1+\e^{-t})A_0=\e^{-t}+\e^{-2t},\qquad
+ -t H_0'+(1-\e^{-t})H_0=\e^{-t}-\e^{-2t}.
+\]
+有界解为
+\[
+ A_0=c^{-1}t^2\psi(t)+\e^{-t}-t,\qquad
+ H_0=\e^{-t}+t-c/\psi(t).
+\]
+代回可验。由 $(E(t)-\log t)'=-\e^{-t}/t$ 可得 $E(t)=\log t+\gamma+O(\e^{-t}/t)$（$t\ge1$），故两式右边有界。两齐次解分别正比于 $t^2\psi(t)$ 和 $1/\psi(t)$，在正无穷线性增长，所以有界性唯一确定相应系数。由占用测度定义，
+\[
+ \frac43\mu_3=A_0''(0)+2A_0'(0)+\frac{A_0(0)+H_0(0)}2
+            =2/c-2-c/2.
+\]
+将 \eqref{eq:uid} 代入引理 \ref{lem:renew}，取 $\eta=\eta_3,\ P=P_3,\ Q=\delta_0,\ \nu_0=0$，得
+\[
+ F(v)=\frac6{c\mu_3}v^2+O(v^{2+\epsilon}),\qquad
+ \mu_3=\frac32(1/c-1-c/4).
+\]
+这又给出 \eqref{eq:tail}。
+
+\subsection{两个返回状态的关系}
+从 $(\EE,2)$ 出发，在 $\tau_2\wedge n$ 处使用 \eqref{eq:path}，只取 $\tau_2\le n$ 且本轮返回的事件。此时首尾的 $h$ 值都是 1。令 $n\to\infty$，由 $\mass P=1$，变换后首次正返回此状态的时间律正是第 \ref{sec:two} 节的 $P$。从 $(\EE,2)$ 出发必先完成两跳，回到 $\EE$ 时高度大于 3，因此在返回 2 前必经 $(\EE,3)$。从 $(\EE,3)$ 无跳降至 2 的概率为
+\[
+ p=\e^{\log(3/2)}h_{\EE}(2)/h_{\EE}(3)=3/8 .
+\]
+若途中跳跃，必先回到 $(\EE,3)$ 才能再到 2。记从 2 至 3、从 3 至 2 的平均首达时间分别为 $m_{23},m_{32}$，均在相位 $\EE$ 计。首次正返回 2 几乎必然经过该次 3，由强 Markov 性及 $\mu_2<\infty$，二者均有限且和为 $\mu_2$。令 $d$ 为从 3 出发到首次抵达 2 与正返回 3 两者中较早时刻的期望。强 Markov 性给
+$m_{32}=d+(1-p)m_{32}$，$\mu_3=d+p m_{23}$，故 $\mu_3=3\mu_2/8$。这解释了两种返回均时的差别，不需要假设周期时长独立于是否经过 2。
+
+\section{首次失效位置与一个精确区间}
+最后给出不用返回时间的局部检验。对于所有点均大于 1 的有限非空配置，按 $k$ 枚点的测度 $\prod_{j=1}^k\dd x_j/x_j$ 除以 $k!$ 计，记总量密度为 $\omega(y)$，奇数枚密度减偶数枚密度为 $a(y)$。二者在 $y<1$ 时为零。用各点大小之和乘密度，逐项选出一枚，得到
+\[
+ y\omega(y)=1+\int_0^{y-1}\omega(u)\dd u,\qquad
+ ya(y)=1-\int_0^{y-1}a(u)\dd u\qquad(y>1).
+\]
+写 $W_{b,\pm}(w)=b(\omega\pm a)(b(\e^w-1))/2$，其中 $b=1,2$。正号计奇数枚，负号计正偶数枚。则有半轴卷积方程
+\begin{equation}\label{eq:fail}
+ 1-f=W_{2,+}*g+W_{1,-}*f,\qquad
+ 1-g=W_{2,-}*g+W_{1,+}*f .
+\end{equation}
+
+事实上，固定总量 $s$，从小点向大点找第一个失败位置，因不超过 $1/2$ 的点均通过，失败位置若存在便可选定。设已成功的小点总量为 $r$，失败规则为 $bp>1+r$，则所有余下大点均大于 $(1+r)/b$。反向拼合时，$b=1$ 的分界显然成立。$b=2$ 时小配置的最大点服从弱条件，至多为 $(1+r)/2$，因此也没有次序冲突。
+
+先对任意有界正总量区间，取 $T$ 大于其上端。在 $(0,T]$ 上用泊松过程的多点选取公式 \cite[式 (1.9)、(1.10)]{Last} 按大点集展开。有序互异的 $k$ 元组要除以 $k!$，每个失败配置的大点集唯一，且 $k\le 2s$。余配置及原配置在所用区间的总量密度同为 $c/T$。余配置成功已强制其最大点在分界以内，因而没有额外的空段概率。大点总量 $s-r$ 的密度为
+$b(\omega\pm a)(b(s-r)/(1+r))/(2(1+r))$。改用 $\dd\log(1+r)$，若顶点强检，大点数为奇数时失败点强检、余配置从弱检开始，偶数时相反。顶点弱检时互换两类。比较总量密度，先得 \eqref{eq:fail} 几乎处处成立。各核在有限区间上局部可积，$f,g$ 连续有界，故相应半轴卷积连续，等式处处成立。
+
+当 $s\le1/2$ 时 $f=1$，当 $s\le1$ 时 $g=1$。在 $1/2<s\le3/2$，第一式中的正偶数枚项为空，奇数枚只有单枚，所需 $g$ 均为 1，故
+\[
+ f(\log(1+s))=1-\int_{\log(3/2)}^{\log(1+s)}
+                     \frac{\dd u}{\e^u-1}=1-\log\frac{3s}{1+s}.
+\]
+于是 $1/5\le v\le1/3$ 时，$F(v)=1-\log(3-6v)$。也可直接由最大点核对。第 $i\ge3$ 项至多为 $1+2/i\le5/3$，这里只须最大点小于 $z=1/(3-6v)>1/2$。条件于 $S\le1$，最大点分解给 $\Prob(p_1>z\mid S\le1)=\int_0^{1/z-1}(1+u)^{-1}\dd u=-\log z$。该有限区间计算与端点的两种更新证明相容。
+
+\begin{thebibliography}{4}
+\raggedright
+\bibitem{ABT} R. Arratia, A. D. Barbour and S. Tavaré.
+The Poisson--Dirichlet distribution and the scale-invariant Poisson process.
+\emph{Combin. Probab. Comput.} \textbf{8} (1999), 407--416. \doi{10.1017/S0963548399003910}.
+\bibitem{Handa} K. Handa. The two-parameter Poisson--Dirichlet point process.
+\emph{Bernoulli} \textbf{15} (2009), 1082--1116. \arxiv{0705.3496v3}.
+\bibitem{LS} J. D. Lichtman. A modification of the linear sieve, and the count of twin primes. \arxiv{2109.02851v2}, 2024.
+\bibitem{Last} G. Last. Stochastic analysis for Poisson processes.
+\arxiv{1405.4416v1}, 2014.
+\end{thebibliography}
+\end{document}
