@@ -1,0 +1,414 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[left=28mm,right=28mm,top=26mm,bottom=27mm,headheight=16pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage{hyperref}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,pdftitle={Alternating prefixes and endpoint probabilities of Poisson--Dirichlet partitions},pdfauthor={Pengcheng Chen}}
+\linespread{1.12}
+\setlength{\parskip}{0pt plus .4pt}
+\setlength{\emergencystretch}{2em}
+\newtheoremstyle{paper}{7pt plus 2pt}{6pt plus 2pt}{\normalfont}{}{\bfseries}{}{.8em}{}
+\theoremstyle{paper}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\newtheorem{impcor}{Strengthened Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\startpaper}{\begin{center}\vspace*{1.2ex}{\LARGE\bfseries Alternating prefixes and endpoint probabilities of Poisson--Dirichlet partitions\par}\vspace{1.3ex}\end{center}}
+\newenvironment{summary}{\begin{list}{}{\setlength\leftmargin{1.5em}\setlength\rightmargin{1.5em}}\item\relax\small\textbf{Abstract}\quad}{\end{list}\vspace{.5ex}}
+\makeatletter
+\def\ps@review{\def\@oddhead{\vbox{\hbox to\textwidth{\small Alternating Prefixes and Endpoint Probabilities\hfil\thepage}\vskip 3pt\hrule height .35pt}}\let\@evenhead\@oddhead\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{review}
+\allowdisplaybreaks[2]
+\widowpenalty=8500
+\clubpenalty=8500
+\raggedbottom
+
+\newcommand{\PD}{\mathrm{PD}}
+\newcommand{\EE}{\mathsf E}
+\newcommand{\OO}{\mathsf O}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\mass}[1]{\lVert #1\rVert}
+\begin{document}
+\thispagestyle{plain}
+\startpaper
+\begin{center}Pengcheng Chen\\[.4ex]1 January 2027\end{center}
+\begin{summary}
+Let $(p_i)$ be a decreasing $\PD(1)$ random partition, and let $B$ be the supremum of $\sum_{j<i}p_j+3p_i$ over odd positions. We prove that as $v\downarrow0$,
+$\Prob((2B)^{-1}>1/2-v)=4v^2/(1-\e^{-\gamma}-\e^{-2\gamma}/4)+O(v^{2+\epsilon})$,
+where $\epsilon>0$. Scanning from small points to large ones, we express the success probabilities of two alternating conditions as time densities at two exits. Renewing at height 2, we evaluate the tilted mean return time by a pair of real integrals and simultaneously obtain pointwise estimates for the parity-reversed rule. We also compute the leading constant from cycle occupation measures at height 3.
+
+\smallskip\noindent\textbf{Keywords}\quad Poisson--Dirichlet distribution, scale-invariant Poisson process, renewal measure, endpoint probability
+\end{summary}
+
+\section{Alternating Conditions and Main Results}
+Take a Poisson point process of intensity $\dd x/x$ on $(0,1]$, write its points in decreasing order as $x_1>x_2>\cdots$, and let $S=\sum_i x_i$. Conditional on $S\le1$, the sequence $p_i=x_i/S$ forms a one-parameter Poisson--Dirichlet partition $\PD(1)$, denoted $\PD(0,1)$ in the two-parameter notation; see Arratia, Barbour and Tavaré \cite[Corollary 3.1, equations (3.3), (3.4)]{ABT}. Define
+\[
+ B=\sup_{i\ {\rm odd}}\left(\sum_{j<i}p_j+3p_i\right),
+ \qquad \Theta=\frac1{2B},\qquad
+ F(v)=\Prob(\Theta>1/2-v\mid S\le1).
+\]
+The prefix sums tend to 1 and $p_i\to0$, so $1\le B\le3$. Consequently $1/6\le\Theta\le1/2$. The following asymptotic also shows that $1/2$ is indeed the right endpoint of the distribution. Denote Euler's constant by $\gamma$ and set
+\[
+ c=\e^{-\gamma},\qquad K=(1-c-c^2/4)^{-1}.
+\]
+\begin{thm}\label{thm:tail}
+There is a constant $\epsilon>0$ such that
+\begin{equation}\label{eq:tail}
+ F(v)=4Kv^2+O(v^{2+\epsilon})\qquad(v\downarrow0).
+\end{equation}
+In particular, $4K=11.1194096342770085\ldots$.
+\end{thm}
+
+Multiply the random partition by $s=\e^w-1>0$, and write $u_i=sp_i$ and $a_i=\sum_{j>i}u_j$. At position $i$, call $2u_i\le1+a_i$ the strong condition and $u_i\le1+a_i$ the weak condition. Let $f(w)$ be the probability of passing every test when alternating strong and weak conditions starting from the largest point, and $g(w)$ the corresponding probability when starting with the weak condition and then the strong condition. We use the $\PD(1)$ probability law here and set $f(0)=g(0)=1$. Both probabilities are nonincreasing in $w$. If the preceding point passes the strong condition, then
+$2u_i\le2u_{i-1}\le1+u_i+a_i$, so the weak condition immediately following the strong condition holds automatically. Thus $f$ needs only the odd positions to be checked, while $g$ also requires a weak test at the largest point followed by checks at even positions.
+
+\begin{thm}\label{thm:both}
+As $w\to\infty$, for some common $\epsilon>0$,
+\begin{equation}\label{eq:both}
+ f(w)=K\e^{-2w}+O(\e^{-(2+\epsilon)w}),\qquad
+ g(w)=2K\e^{-2w}+O(\e^{-(2+\epsilon)w}).
+\end{equation}
+\end{thm}
+
+Theorem \ref{thm:tail} follows from $f(w)=F(\e^{-w}/2)$. Indeed,
+$B-1=\sup_{i\ {\rm odd}}(2p_i-\sum_{j>i}p_j)$; the normalized slack in the strong condition is $1/s$, and $(2B)^{-1}>(1-\e^{-w})/2$ is equivalent to $B-1<1/s$. Equality at positive slack has probability zero, as proved in the next section.
+
+For fixed $s$, failure requires $2sp_i>1$, so it suffices to check $i<2s$. There is no uniform finite truncation as $s$ increases. For instance, take $s=n\ge3$, with the first $n$ points each close to $1/n$ and the total tail mass sufficiently small. For odd $n$ under $f$ and even $n$ under $g$, the first failure occurs at the $n$th point. Earlier strong-test positions have at least two large points remaining, so they have strictly positive slack. Such a neighborhood has positive probability: one may place exactly $n$ points in a small neighborhood of $1/(2n)$, forbid all other points above a sufficiently small cutoff, and require that the total mass below that cutoff be small. The last requirement follows from an expectation bound and independent increments, and one can retain $S<1$. Handa \cite[Theorems 2.1 and 5.4]{Handa} gives the correlation functions and the joint density of the first $m$ decreasing points; the latter expresses the problem for each fixed $s$ as a finite-dimensional integral. Here our aim is to find the leading constant as $s\to\infty$ and to bound the pointwise error.
+
+These conditions can be seen in the standard support of the linear sieve \cite[equation (3.1)]{LS}. Take $X>1$, sieve level $D=X^{1/2}$, and let the squarefree integer $d=q_1\cdots q_k>1$ have strictly decreasing prime factors. Write $p_i=\log q_i/\log d$ and restrict the supremum in $B$ to these $k$ points. In the upper sieve support, each odd position requires $q_1\cdots q_{i-1}q_i^3\le D$, equivalently $\log d/\log X\le1/(2B)$. The first term already implies $q_1^2\le D$. In the lower sieve support, reversing parity additionally requires $q_1^2\le D$, corresponding to the initial weak condition in $g$. This correspondence only explains the origin of the prefix statistic; we do not transfer the continuous endpoint estimate to integer samples.
+
+\section{Total Mass and the Two Types of Exit}\label{sec:exits}
+\subsection{Conditioning by Scale}
+Without conditioning, $\E S=1,\ \E S^2=3/2$, and $S$ has every positive exponential moment. By the Laplace functional of the Poisson process,
+\[
+ E(t)=\int_0^t(1-\e^{-u})\,\frac{\dd u}{u},\qquad
+ \psi(t)=\E\e^{-tS}=\exp(-E(t)).
+\]
+For $0<a\le1$, the event $S\le a$ forces $(a,1]$ to contain no points; the probability of no points in this interval is $a$, and dividing the remaining points by $a$ restores the original distribution. Retaining any event involving the normalized partition at the same time shows that the density of $S$ on $(0,1]$ is the constant $\Prob(S\le1)$ and that conditional on $S\le1$, it is independent of the normalized partition. Thus $\lim_{t\to\infty}t\psi(t)=\Prob(S\le1)$. On the other hand,
+\[
+ H_n=\sum_{k=1}^n\frac1k
+ =\int_0^n(1-(1-u/n)^n)\,\frac{\dd u}u .
+\]
+After subtracting $E(n)$, the integrand is bounded by 1 on $(0,1)$ and by $\e^{-u}/u$ on $(1,n)$. Dominated convergence and monotone squeezing give $E(t)-\log t\to\gamma$, so the density above is $c$. Upon scaling up to $(0,T]$, on the range of total mass $0<s<T$ the joint measure is $(c/T)\dd s$ multiplied by the $\PD(1)$ partition law.
+
+The normalized partition law can also be confirmed directly from the correlation functions. For $k$ ordered distinct points $u_1,\dots,u_k$ in $(0,1]$, apply the Poisson multipoint formula \cite[equations (1.9), (1.10)]{Last}. Denote the remaining total mass by $r$. Restricting to $s=r+\sum u_j\le1$ gives the measure $c\dd r\prod_j\dd u_j/u_j$. Change variables by $u_j=sv_j,\ r=s(1-\sum v_j)$; the absolute Jacobian determinant is $s^k$. Integrating over $0<s<1$ and dividing by $c$ gives the conditional correlation measure
+\[
+ \ind_{\{\sum v_j<1\}}\prod_{j=1}^k\frac{\dd v_j}{v_j}\qquad (v_j>0).
+\]
+This is exactly the specialization of \cite[equation (2.3)]{Handa} to parameters $(0,1)$. In each $[a,1]$ ($0<a<1$) there are at most $\lfloor1/a\rfloor$ points. Thus counts in finitely many pairwise disjoint subintervals have a polynomial probability generating function whose derivatives of all orders at the all-ones point are determined by these correlation measures. Letting $a\downarrow0$ determines the entire point process.
+
+Decomposition at the largest point gives $S\overset{\rm d}=V(1+S')$, where $V$ is uniform on $(0,1)$ and $S'$ is an independent copy of $S$. Thus $S$ has a density. Given $x_i$ and all larger points, the total mass below $x_i$ is distributed as $x_i S'$, which also follows from independent exponential spacings in logarithmic coordinates. Write $r_i=\sum_{j>i}x_j$ for the mass below. For a fixed slack $\lambda>0$, equality in the rule means $b x_i-r_i=\lambda(\sum_{j\le i}x_j+r_i)$, where $b=1$ or $2$. This determines $r_i$ uniquely, so equality is a null event both under the original law and conditional on $S\le1$. Each candidate difference tends to 0; a positive supremum can only be attained at a finite position, so one may take a countable union over positions. This proves the required continuity and the replacement of strict inequalities.
+
+\subsection{Scanning in Increasing Order}
+Extend the point process to $(0,\infty)$ and denote it by $\mathcal X$. Scan upward starting from $x=1/2$, with time $t=\log(2x)$ and height
+\[
+ Y_t=\frac{1+\sum_{p\in\mathcal X,\ p\le x}p}{x}.
+\]
+The initial height $2+S'$ uses an unconditioned copy and is independent of the point sequence above the starting point. Every point no greater than $1/2$ automatically passes. Between points $\dot Y=-Y$, and a point arrival, occurring at rate 1, increases the height by 1 and flips the phase. Phase $\EE$ means that the next point is subject to the weak test, and $\OO$ that it is subject to the strong test. Their respective thresholds are $b_{\EE}=1,b_{\OO}=2$. When the height falls continuously to the threshold of its current phase, the process exits. The probability of jumping exactly at the boundary is zero.
+
+Run the process once for each initial phase and \emph{add} the two initial probability measures. Let $R_i$ be the measure of times of exit from the threshold in phase $i$, counting only finite exit times. For any finite upper cutoff $T>1/2$, there are only finitely many points in $(1/2,T]$. Given the desired terminal phase for success, reversing the phase downward according to the number of these points uniquely determines the initial phase. The infinitely many points below the start automatically pass both rules, without needing a parity for their number. In the absence of points above the start, the initial phase equals the terminal phase. Thus each successful configuration is counted exactly once.
+
+\begin{lem}\label{lem:exit}
+On $w>0$ the following measure identities hold:
+\begin{equation}\label{eq:exit}
+ R_{\EE}(\dd(w+\log2))=c f(w)\dd w,\qquad
+ R_{\OO}(\dd w)=2c g(w)\dd w .
+\end{equation}
+\end{lem}
+\begin{proof}
+For any bounded interval of positive total mass, fix $T$ larger than every $1+s$. If the process exits in phase $i$ and there are no further points from the exit position up to $T$, then when the mass on $(0,T]$ is $s$, the exit position is $x=(1+s)/b_i$. Phase $\EE$ corresponds to a strong test at the largest point, while $\OO$ corresponds to a weak test at the largest point. Conversely, at a point $p>1/2$, if the phase before the jump is $j$, the passing condition is exactly $b_j p\le 1+\sum_{q<p}q$, i.e., $Y_{t-}\ge b_j$. A successful sequence meets the threshold before every jump. Since the trajectory strictly decreases between jumps, it cannot exit earlier, and the respective conditions $3u_1\le1+s$ for a strong test of the largest point and $2u_1\le1+s$ for a weak test ensure that the prescribed exit position follows the largest point. If there are no points above the start, the initial state descends directly to the threshold and the same conclusion holds.
+
+Denote the exit time by $\sigma$ and the exit position by $X_\sigma=\e^\sigma/2$. Set $f_{\EE}=f,\ f_{\OO}=g$. For a bounded Borel set $C\subset(0,\infty)$, take $T>1+\sup C$. The time $\sigma$ is a stopping time; on $b_i X_\sigma-1\in C$ we have $X_\sigma<T$. By the strong Markov property, the conditional probability of no points after exit and up to $T$ is $X_\sigma/T$. By the correspondence above and the total-mass density,
+\[
+ \sum_{j\in\{\EE,\OO\}}\E_j\!\left[
+   \ind_{\{\sigma<\infty,\,i_\sigma=i,\,b_iX_\sigma-1\in C\}}\frac{X_\sigma}{T}\right]
+  =\frac{c}{T}\int_C f_i(\log(1+s))\dd s ,
+\]
+where the initial height for either $\E_j$ is $2+S'$, and the expression in brackets is evaluated only on paths with finite exit. In measure form,
+\[
+ \frac{x}{T}R_i(\dd t)=\frac{c}{T}f_i(w)\dd s,\qquad t=w+\log(2/b_i).
+\]
+Using $\dd s=(1+s)\dd w$ gives \eqref{eq:exit}. We may use any bounded interval, so the whole positive half-line is covered. Furthermore, because at exit $x\ge1/b_i$, $\EE$ cannot exit before $\log2$ and $\OO$ cannot exit before 0. Equality at either endpoint requires zero total mass below the start, an event of probability zero.
+\end{proof}
+
+\section{Returns to Height 2 and Mean Return Time}\label{sec:two}
+\subsection{Stopping Times and Exponential Tilting}
+Upon descending to height 2 from above, the process exits if in phase $\OO$; if in phase $\EE$, it starts a round from $(\EE,2)$. From there, if there is no jump within time $\log2$, the process exits in phase $\EE$ at 1, with probability $1/2$. If a jump occurs first, the post-jump height lies in $(2,3)$ and neither threshold can be reached before the next descent to 2. Hence the process can evolve freely until it first reaches 2, where it either exits in phase $\OO$ or returns in phase $\EE$. A round necessarily takes positive time. The renewal property follows from the strong Markov property of the Poisson process.
+
+Above the respective thresholds, the generator of the original process is
+\[
+ (\LL h)_i(y)=-y h_i'(y)+h_j(y+1)-h_i(y),\qquad j\ne i.
+\]
+Set $A(y)=y^2-2y+1/2$ and
+\begin{equation}\label{eq:h}
+ h_{\EE}(y)=A(y)+1/2=(y-1)^2,\qquad
+ h_{\OO}(y)=A(y)-1/2=y(y-2).
+\end{equation}
+Then $(\LL+2)h=0$, $h_{\EE}(2)=1$, and $h$ is zero at both exits.
+
+First verify the moments needed for the stopping identities. For $y\ge2$, let $H$ be the time for the free process to descend from $y$ to 2, with $H=0$ when $y=2$. Use the same function in both phases,
+$V(y)=y^3-12+20A(y)\ge6$. Writing $r=y-2$, direct expansion gives
+\[
+ (\LL+2.01)V=-12.94+3.52r-2.74r^2-0.99r^3<0\qquad(r\ge0).
+\]
+Let $T_n$ be the time of the $n$th jump and $\sigma=H\wedge t\wedge T_n$. Since $3.52r-2.74r^2\le3.52^2/(4\cdot2.74)$, the expression above is indeed negative. By the stopped generator formula,
+\[
+ 6\E_y\e^{2.01\sigma}\le \E_y[\e^{2.01\sigma}V(Y_\sigma)]\le V(y).
+\]
+Letting $n\to\infty$ and then $t\to\infty$, monotone convergence yields
+$\E_y\e^{2.01H}\le V(y)/6$. The expectation of $V$ under the initial distribution is finite. In a single round, the first wait is at most $\log2$, and if a jump occurs, the height afterwards is at most 3. Thus the first hitting time and single-round duration both have exponential moments of order $2.01$. Each round has probability at least $1/2$ of ending in exit, so the original process exits almost surely.
+
+The stopping identities used below apply only at the first hitting or single-round stopping time $\sigma_*$. Since $Y_t\le y+N_t$ (where $N_t$ is the rate-1 Poisson count), one can remove the jump-count truncation at a fixed time. For any fixed integer degree $m$ and $p>201$, Hölder's inequality and the exponential moment give
+\[
+ \E[\e^{2t}(1+t)(1+Y_t^m)\ind_{\{\sigma_*>t\}}]
+ \ll (1+t)^{m+1}\exp\{[2-2.01(1-1/p)]t\}=o(1).
+\]
+Here the free process can be used for the extension, and the initial distribution has moments of all orders. The stopping height is only 1 or 2, so the stopped part is bounded by a constant times $(1+\sigma_*)\e^{2\sigma_*}$. This permits removal of the time truncation for functions of at most polynomial growth used below.
+
+Multiply the time measures by $\e^{2t}$. Denote the weighted measures of the first hitting time of height 2 in phases $\EE,\OO$ by $\eta_{\EE},\eta_{\OO}$, again summing over the two initial states. Denote the single-round time by $\tau_2$, and let return and the two types of exit give the weighted measures $P,Q_{\EE},Q_{\OO}$, respectively. For example,
+\[
+ P(C)=\E_{\EE,2}\!\left[\e^{2\tau_2}\ind_{\{\tau_2\in C,\ \text{round returns}\}}\right].
+\]
+The other measures are defined by the corresponding terminal-state events. All these weighted measures have a positive exponential moment. Let $\mass{\nu}$ denote the total mass of a positive measure. Stopping $\e^{2t}h_{i_t}(Y_t)$ first at the initial hitting time and then at the end of a round gives
+\begin{equation}\label{eq:masses}
+ \mass{\eta_{\EE}}=\E[2A(2+S')]=8,\quad
+ \mass P=1,\quad Q_{\EE}=2\delta_{\log2},\quad \mass{Q_{\OO}}=2 .
+\end{equation}
+The first two identities follow using only that $h$ is zero at both exits and that the value of $h$ at the return point is 1, together with $2A(2+S')=1+4S'+2(S')^2$. Of the last two identities, the former follows from the no-jump event. For the latter, stop using the constant vector $(1,-1)$, which also satisfies $(\LL+2)h=0$, to obtain $1=\mass P+\mass{Q_{\EE}}-\mass{Q_{\OO}}$. Stopping the same sign vector at the initial hitting time gives $\mass{\eta_{\OO}}=\mass{\eta_{\EE}}=8$, since the sum of the initial signs of the two initial states is zero.
+
+Return requires at least two jumps; $2\e^{\tau_2}=2+\sum_j\e^{t_j}$ gives $\tau_2\ge\log2$ upon return. The measure $P$ has a nonzero absolutely continuous component. Take two jumps $0<t_1<t_2$ both in a sufficiently short initial interval, followed by no jumps up to return. The return time is
+$\log((2+\e^{t_1}+\e^{t_2})/2)$, whose partial derivative with respect to $t_2$ is strictly positive, while the pair of times on this event has a positive density.
+
+\subsection{Real-Integral Solution and Mean Return Time}
+\begin{prop}\label{prop:mu}
+The mean of the return probability measure $P$ is
+\begin{equation}\label{eq:mu}
+ \mu_2=\int tP(\dd t)=4/c-4-c .
+\end{equation}
+\end{prop}
+\begin{proof}
+To weight the return time once, solve $(\LL+2)D=-h$. For $y\ge1$, set
+\begin{align*}
+ J(y)&=-2\int_0^\infty
+ \frac{\exp(-yt+E(t))-1-(1-y)t-\tfrac12 A(y)t^2\ind_{t\le1}}{t^3}\dd t,\\
+ L(y)&=\E\log(y+S),\qquad T_\pm u(y)=-yu'(y)+u(y)\pm u(y+1).
+\end{align*}
+The second-order Taylor polynomial at zero has been subtracted, and the remainder is $O((1+y)^3t^3)$, by $E(t)\le t$ and boundedness of its first three derivatives on $[0,1]$. On differentiating with respect to $y$, the numerator remains $O((1+y)^2 t^3)$ for $0<t\le1$, because $\partial_y\exp(-yt+E(t))=-t\exp(-yt+E(t))$. For $t>1$ only a first-order polynomial is subtracted and $\exp(-yt+E(t))\le1$. Hence both ends are integrable, differentiation in $y$ is locally valid, and $J,J'$ grow at most polynomially. We have
+\begin{equation}\label{eq:JL}
+ T_+J=-A,\qquad T_-L=-1.
+\end{equation}
+Indeed, write $G=\exp(-yt+E(t))$, so $T_+G=(2-t\partial_t)G$. The constant and linear subtraction terms also satisfy this correspondence, and $T_+A=0$. Let $R=G-1-(1-y)t$. After applying the operator, the function in the integral is $-(R/t^2)'$, with integral $A(y)/2$. The cutoff indicator is not differentiated here. For the second identity, use $L'(y)=\int_0^\infty \e^{-yt}\psi(t)\dd t$ and $\psi'(t)=-(1-\e^{-t})\psi(t)/t$ to obtain
+\[
+ L(y+1)-L(y)=-\int_0^\infty \e^{-yt}\psi'(t)\dd t=1-yL'(y).
+\]
+Consequently, set
+\[
+ D_{\EE,\OO}(y)=J(y)\ \pm\ \left(J(2)+\tfrac12(L(y)-L(2))\right)
+\]
+with the upper sign for $\EE$. Equation \eqref{eq:JL} gives the required equation and $D_{\OO}(2)=0$. Therefore $(\partial_t+\LL)\{\e^{2t}(D+t h)\}=0$. When
+$\e^{2t}(D_{i_t}(Y_t)+t h_{i_t}(Y_t))$ is stopped at the end of a round, the term $D_{\EE}(2)$ contributed by returns cancels the initial value since $\mass P=1$. Only the following remains:
+\begin{equation}\label{eq:der}
+ \mu_2=-2D_{\EE}(1)=-2(J(1)+J(2))-(L(1)-L(2)).
+\end{equation}
+In $J(1)+J(2)$ the quadratic subtraction terms cancel. Removing the outer factor $-2$, an antiderivative of the integrand is
+\[
+ -\frac{\e^{-t+E(t)}}{t^2}+\frac{\e^{E(t)}}t+\frac1{t^2}-\frac1t .
+\]
+By $E(t)=t-t^2/4+O(t^3)$ and $t\psi(t)\to c$, its limits at $0+$ and $+\infty$ are respectively $5/4$ and $1/c$, so $J(1)+J(2)=-2(1/c-5/4)$. On the other hand, since $(t\psi(t))'=\e^{-t}\psi(t)$, we obtain $L(1)-L(2)=-1+L'(1)=-1+c$. Substitution in \eqref{eq:der} gives \eqref{eq:mu}.
+\end{proof}
+
+\section{From Renewal Measures to a Pointwise Error Term}
+The following lemma shows how a simple pole in a vertical strip gives the desired local estimate. For a measure $\nu$, write $\widehat\nu(z)=\int\e^{-zt}\nu(\dd t)$, and let $*$ denote convolution.
+
+\begin{lem}\label{lem:renew}
+Let $P$ be a probability measure on the positive half-line with a nonzero absolutely continuous component and mean $\mu$. Let $\eta,Q,\nu_0$ be nonnegative finite measures, each supported on $[0,\infty)$. All four measures have some positive exponential moment. If
+\[
+ \nu=\nu_0+\eta*\left(\sum_{j\ge0}P^{*j}\right)*Q
+\]
+has a continuous density $u(t)$ for all sufficiently large $t$, and $\e^{-2t}u(t)$ is nonincreasing, then for some $\epsilon>0$,
+\[
+ u(t)=\mass{\eta}\mass Q/\mu+O(\e^{-\epsilon t}).
+\]
+Here $P^{*0}$ is the unit mass at zero.
+\end{lem}
+\begin{proof}
+In the half-plane with positive real part, $\widehat\nu=\widehat{\nu_0}+\widehat\eta\,\widehat Q/(1-\widehat P)$. The absolutely continuous component ensures $|\widehat P(i\xi)|<1$ for $\xi\ne0$. If the mass of this component is $\rho>0$, the Riemann--Lebesgue lemma and the bound on the remaining part give $\limsup_{|\xi|\to\infty}|\widehat P(i\xi)|\le1-\rho$. Moreover,
+\[
+ |\widehat P(a+i\xi)-\widehat P(i\xi)|
+ \le |a|\int t\e^{|a|t}P(\dd t).
+\]
+By the exponential moments, compactness, and $1-\widehat P(z)=\mu z+O(z^2)$, there exists $b>0$ such that in the strip $|\Re z|\le b$, a simple pole is possible only at zero, with residue $m=\mass\eta\mass Q/\mu$; the transform is uniformly bounded away from the origin.
+
+Take a nonnegative smooth kernel supported on $(0,1)$ with integral 1, and use its dilation $k_h(t)=h^{-1}k(t/h)$ and reflection for $0<h\le1$. Integrating by parts twice, their transforms in the above strip are
+$O(\min(1,h^{-2}|\Im z|^{-2}))$. Since $\e^{-bt}\nu(\dd t)$ is finite, one may invert the convolutions on $\Re z=b$. For each fixed $h$, first move the line to $-b$. The integrals on horizontal edges tend to zero; the kernel transform equals 1 at zero, and the absolute integral along the new vertical line is $O(1/h)$, with constant independent of $h$. Thus both left and right averages are $m+O(\e^{-bt}/h)$.
+By monotonicity, the left average is at least $\e^{-2h}u(t)$ and the right average is at most $\e^{2h}u(t)$. Squeezing gives
+$u(t)=m+O(h+\e^{-bt}/h)$; choose $h=\e^{-bt/2}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:both}]
+Write $\widetilde R_i(\dd t)=\e^{2t}R_i(\dd t)$. Decomposing according to the first hitting of 2 and the number of subsequent complete rounds gives
+\begin{align*}
+ \widetilde R_{\EE}&=\eta_{\EE}*\sum_{j\ge0}P^{*j}*Q_{\EE},\\
+ \widetilde R_{\OO}&=\eta_{\OO}+\eta_{\EE}*\sum_{j\ge0}P^{*j}*Q_{\OO}.
+\end{align*}
+Each return round takes at least $\log2$, so the sums are locally finite. By \eqref{eq:exit}, on $t>\log2$, the two densities multiplied by $\e^{-2t}$ are respectively $cf(t-\log2)$ and $2cg(t)$, both continuous and nonincreasing. These are exactly the tail conditions of the lemma. The $\EE$ exit has no mass on $0<t<\log2$, so monotonicity across $\log2$ is not required. Lemma \ref{lem:renew} and \eqref{eq:masses} give the same limit $16/\mu_2$ for both densities, with error $O(\e^{-\epsilon t})$. Evaluating the first at $t=w+\log2$ and the second at $t=w$ yields
+\[
+ \e^{2w} f(w)=\frac4{c\mu_2}+O(\e^{-\epsilon w}),\qquad
+ \e^{2w} g(w)=\frac8{c\mu_2}+O(\e^{-\epsilon w}).
+\]
+Substituting \eqref{eq:mu} proves \eqref{eq:both} and hence Theorem \ref{thm:tail}. Exponential moments only guarantee the initial region of analytic continuation; the value of $\epsilon$ also depends on the distance of any other zeros in the vertical strip from the imaginary axis.
+\end{proof}
+
+\section{Cycle Occupation Measures at Height 3}\label{sec:three}
+This section computes the constant from a different return state without using the real integral $J$ from Section \ref{sec:two}. We continue to use \eqref{eq:h}, setting each function to zero at and below its phase threshold. Below, we record only those times in phase $\EE$ when the trajectory passes continuously through height 3 from above. Passing the same height in phase $\OO$ does not trigger renewal. Starting from $(\EE,3)$, the initial time is not counted as a return.
+
+\subsection{Transformed Trajectories}
+Suppose the initial phase is $i$ and the height is $y>b_i$. Replace the original uniform law of the exponential ratio of the waiting time, $u=\exp(-\text{waiting time})$, by the density
+\begin{equation}\label{eq:htrans}
+ \frac{u^{-2}h_j(1+uy)}{h_i(y)}\ind_{b_i/y<u<1},\qquad j\ne i.
+\end{equation}
+The post-jump state is $(j,1+uy)$. The numerators in the two phases are respectively $y^2-u^{-2}$ and $y^2$, and direct integration verifies normalization. Denote the new law by $\Prob^h$. The probability of no jump before time $a$ is $\e^a h_i(y\e^{-a})/h_i(y)$, so within a segment one may restart at the current height. Multiplying the likelihood ratios for all jumps and the ratio of no-jump probabilities for the final segment gives, on surviving paths,
+\begin{equation}\label{eq:path}
+ \frac{\dd\Prob^h}{\dd\Prob}\bigg|_t
+   =\e^{2t}h_{i_t}(Y_t)/h_i(y).
+\end{equation}
+Stopping at the $n$th jump, the same product gives that the probability of that jump occurring before $t$ is at most
+$\e^{2t}(y+n)^2\Prob(N_t\ge n)/h_i(y)$, which tends to zero, so there is no explosion.
+
+Starting from $(\EE,y)$, let the height before the first jump be $q$ and the height after the second jump be $z$. Changing variables in \eqref{eq:htrans} gives their joint density
+\begin{equation}\label{eq:pair}
+ \frac{y}{(y-1)^2}\frac{q+1}{q^2}\dd q\dd z,\qquad
+ 1<q<y,\quad 3<z<q+2 .
+\end{equation}
+When $y>3$, the pair of jumps is completed before return only if $q>3$. Denote the corresponding subprobability operator by $K'$. For $V(y)=y$, the conditional mean of $z$ given $q$ is $(q+5)/2$, so
+\[
+ \frac{K'V(y)}y\le\frac{(y-3)(y+5)}{2(y-1)^2}\le\frac34 .
+\]
+The second inequality reduces to $(y-5)^2+8\ge0$. Thus, starting from $y>3$, the probability of completing at least $n$ pairs before return is at most $(y/3)(3/4)^n$. Restarting from 3, the process first performs a whole pair, and the height afterwards is at most 5. The time taken by each pair is
+\[
+ \log(y/z)+\log(1+1/q)+\log(z/(z-1)).
+\]
+The last two terms sum to at most $\log3$, while the first term telescopes across the pairs and the final descending segment. Hence the cycle duration $\tau_3$ and the number of jumps within the cycle both have positive exponential moments. The conditional probability of returning without a jump after exactly one pair is $4z/[3(z-1)^2]$. Adding the final segment $\log(z/3)$, the derivative of the cycle duration with respect to $z$ is $-1/(z(z-1))<0$, so the return law $P_3$ has a nonzero absolutely continuous component.
+
+Starting from $2+S'$, if the initial phase is $\OO$, one jump takes the process to $\EE$ with height greater than 3. If the initial phase is $\EE$ and the height is below 3, first make two jumps. Otherwise apply the bound directly. Each waiting time is at most $\log(y/b_i)$, and the time from $y>3$ to the first hitting is at most $\log(y/3)+n\log3$, where $n$ is the number of jump pairs completed during this time. Explicitly put
+\[
+ T_3=\inf\{t>0:i_t=\EE,\ Y_t=3\},\qquad
+ \eta_3(C)=\sum_{i\in\{\EE,\OO\}}\E\!\left[h_i(2+S')\Prob^h_{i,2+S'}(T_3\in C)\right].
+\]
+The geometric tail bound and the moments of $S'$ guarantee that $\eta_3$ has a positive exponential moment. By the same initial-state calculation as in \eqref{eq:masses}, $\mass{\eta_3}=8$.
+
+\subsection{Recovering the Measure from Final-Segment Survival}
+On the original unit interval, let
+$D=\sup_{i\ {\rm odd}}(2x_i-\sum_{j>i}x_j)$. Given $0<\delta<2$, scan from $\delta/2$ up to 1, replacing 1 in the numerator of the height by $\delta$. The duration is then $L=\log(2/\delta)$, with unchanged initial distribution and dynamics. Take an interval $I\subset(1,3)$ with $\inf I>3\e^{-L}$. The event $D\le\delta,\ S+\delta\in I$ corresponds to paths surviving from the two initial states and ending in phase $\EE$. If $\OO$ has already descended to 2, the next point must fail or the terminal phase is wrong. If $\EE$ descends to 1, a subsequent jump would land below the threshold of $\OO$, while no jump contradicts the terminal height being greater than 1.
+
+Write $\UU_3=\eta_3*\sum_{j\ge0}P_3^{*j}$. Each jump back to $\EE$ has height greater than 3, and the condition $\inf I>3\e^{-L}$ also excludes a path starting below 3 with no jumps. Hence whenever the endpoint falls in $I$, there must be a last downcrossing time $t$ at height 3, followed by no jumps, with final height $y=3\e^{t-L}$. Under the new law the survival factor of the final segment is $\e^{L-t}h_{\EE}(y)/4$. When converting back to the original law, \eqref{eq:path} contributes the factor $\e^{-2L}/h_{\EE}(y)$, and the initial-state $h$ weight is already included in $\eta_3$. The decomposition by the last downcrossing is disjoint, and $\e^{-2L}/4=\delta^2/16$, so
+\begin{equation}\label{eq:last}
+ \Prob(D\le\delta,\ S+\delta\in I)
+   =\frac{\delta^2}{16}\int_{3\e^{t-L}\in I}\e^{L-t}\UU_3(\dd t).
+\end{equation}
+Extend the point process to $(0,3]$. The same event in the extended process requires $3x_1\le S+\delta<3$, so the added interval must be empty, giving a probability factor $1/3$. For $y\in I$, we have $y>3\e^{-L}=3\delta/2$, so $s=y-\delta\in(0,3)$. After extension, the total-mass density on this range is $c/3$, and $D\le\delta$ is equivalent to $B-1\le\delta/s$, giving the conditional probability $F(\delta/(2y))$. The two factors $1/3$ cancel, so the left side of \eqref{eq:last} equals $c\int_I F(\delta/(2y))\dd y$. Using $\dd y=y\dd t$, for every $t>0$ choose $t<L<t+\log3$ and compare in its neighborhood to obtain
+\begin{equation}\label{eq:uid}
+ \UU_3(\dd t)=12c\,\e^{2t}F(\e^{-t}/3)\dd t\qquad(t>0).
+\end{equation}
+This step retains the total-mass density, rather than differentiating a probability asymptotic.
+
+\subsection{A Second Calculation of the Mean Cycle Duration}
+Let $\mu_3=\E^h_{\EE,3}\tau_3$. Take the occupation measure over a cycle and its weighted density:
+\[
+ \pi_i(I)=\E^h_{\EE,3}\int_0^{\tau_3}\ind_{\{i_t=i,\ Y_t\in I\}}\dd t,
+ \qquad
+ d_i(y)\dd y=\frac4{3 h_i(y)}\pi_i(\dd y)\quad(y>b_i).
+\]
+Here $\sum_i\mass{\pi_i}=\mu_3$; we have not divided by the mean cycle duration. By the within-segment no-jump probability, the conditional contribution of a segment starting at height $Y$ to the occupation density is
+$Yh_i(y)/(h_i(Y)y^2)$, restricted to $b_i<y<Y$. Any $\EE$ segment other than the first stops at 3, so it contributes only for $y>3$. Thus when $1<y<3$, only the first $\EE$ segment of a cycle contributes, giving $d_{\EE}(y)=1/y^2$.
+
+All $\EE$ segments start at heights $Y\ge3$, and $Y/h_{\EE}(Y)\le3/4$. By \eqref{eq:pair}, the conditional expectation of the factor $(q+1)/h_{\OO}(q+1)$ for the starting point of the next $\OO$ segment, weighted by the probability of reaching the segment, is at most
+\[
+ \frac{Y}{h_{\EE}(Y)}\int_1^Y\frac{q+1}{q^2}\dd q=O(1).
+\]
+The height of the $n$th pair is at most $3+2n$, and the probability of reaching it decays geometrically, so $d_i$ has moments of all orders and is bounded near its threshold.
+
+For smooth functions $\phi_i$ compactly supported above the respective thresholds, the transformed generator applied to $\phi_i/h_i$ equals
+$(-y\phi_i'+\phi_i+\phi_j(y+1))/h_i$. Extend $\phi_i/h_i$ to be zero near the thresholds. First stop at the earliest time that time or jump count reaches $n$, or the distance to the threshold of the present phase falls to $1/n$, and then remove the truncations. The number of jumps in a cycle is almost surely finite, and the endpoint of each segment has positive distance from the threshold of the present phase. The test functions are bounded and the generator terms are absolutely integrable by the preceding estimates for $d_i$. Hence dominated convergence applies when integrating and taking expectations over one cycle; the result is zero because the initial and terminal states coincide. Thus on the respective open intervals $y d_i'+2d_i=-d_j(y-1)$, with zero extension below thresholds. It follows that $y^2d_i$ is locally absolutely continuous, there is no extra source at 3, and there is a right trace at each threshold. In distributional form on the entire line,
+\begin{equation}\label{eq:bal}
+ y d_i'+2d_i+d_j(y-1)=b_i d_i(b_i+)\delta_{b_i}.
+\end{equation}
+Use a smooth cutoff equal to 1 on $[0,R]$, equal to zero on $[2R,\infty)$, and having derivative $O(1/R)$, then let $R\to\infty$. By integrability, the integrated left side of either equation equals $\int(d_{\EE}+d_{\OO})$. The boundary source for $\EE$ equals 1, so $2d_{\OO}(2+)=1$.
+
+Let $A_0,H_0$ be the Laplace transforms of $d_{\EE}+d_{\OO},d_{\EE}-d_{\OO}$, respectively. Transforming \eqref{eq:bal} gives
+\[
+ -t A_0'+(1+\e^{-t})A_0=\e^{-t}+\e^{-2t},\qquad
+ -t H_0'+(1-\e^{-t})H_0=\e^{-t}-\e^{-2t}.
+\]
+The bounded solutions are
+\[
+ A_0=c^{-1}t^2\psi(t)+\e^{-t}-t,\qquad
+ H_0=\e^{-t}+t-c/\psi(t).
+\]
+They can be verified by substitution. From $(E(t)-\log t)'=-\e^{-t}/t$, we obtain $E(t)=\log t+\gamma+O(\e^{-t}/t)$ ($t\ge1$), so the right-hand sides are bounded. The two homogeneous solutions are proportional to $t^2\psi(t)$ and $1/\psi(t)$, respectively, and grow linearly at positive infinity; boundedness therefore uniquely determines the coefficients. By the definition of the occupation measure,
+\[
+ \frac43\mu_3=A_0''(0)+2A_0'(0)+\frac{A_0(0)+H_0(0)}2
+            =2/c-2-c/2.
+\]
+Apply Lemma \ref{lem:renew} to \eqref{eq:uid} with $\eta=\eta_3,\ P=P_3,\ Q=\delta_0,\ \nu_0=0$ to obtain
+\[
+ F(v)=\frac6{c\mu_3}v^2+O(v^{2+\epsilon}),\qquad
+ \mu_3=\frac32(1/c-1-c/4).
+\]
+This again gives \eqref{eq:tail}.
+
+\subsection{Relation Between the Two Return States}
+Starting from $(\EE,2)$, use \eqref{eq:path} at $\tau_2\wedge n$, retaining only the event $\tau_2\le n$ and return in that round. In this case the initial and terminal values of $h$ are both 1. Letting $n\to\infty$, since $\mass P=1$, under the transformed law the first positive return time to this state has exactly the law $P$ from Section \ref{sec:two}. Starting from $(\EE,2)$ necessarily entails two jumps first, and the height upon return to $\EE$ exceeds 3; hence before returning to 2 the process necessarily passes through $(\EE,3)$. Starting from $(\EE,3)$, the probability of descending to 2 without a jump is
+\[
+ p=\e^{\log(3/2)}h_{\EE}(2)/h_{\EE}(3)=3/8 .
+\]
+If a jump occurs in the interim, the process must first return to $(\EE,3)$ before reaching 2. Let $m_{23},m_{32}$ be the mean first hitting times from 2 to 3 and from 3 to 2, respectively, both measured in phase $\EE$. The first positive return to 2 almost surely passes through that visit to 3; by the strong Markov property and $\mu_2<\infty$, both are finite and sum to $\mu_2$. Let $d$ be the expectation of the time from 3 to the earlier of the first reaching of 2 and the positive return to 3. The strong Markov property gives
+$m_{32}=d+(1-p)m_{32}$ and $\mu_3=d+p m_{23}$, so $\mu_3=3\mu_2/8$. This explains the difference between the two mean return times without assuming that the cycle duration is independent of whether the cycle passes through 2.
+
+\section{The First Failure Position and an Exact Interval}
+Finally, we give a local check that does not use return times. For a finite nonempty configuration with every point greater than 1, measure configurations of $k$ points by $\prod_{j=1}^k\dd x_j/x_j$ divided by $k!$. Write $\omega(y)$ for the density of the total mass, and $a(y)$ for the odd-point-count density minus the even-point-count density. Both are zero for $y<1$. Multiplying the density by the sum of the point sizes and selecting one point term by term gives
+\[
+ y\omega(y)=1+\int_0^{y-1}\omega(u)\dd u,\qquad
+ ya(y)=1-\int_0^{y-1}a(u)\dd u\qquad(y>1).
+\]
+Write $W_{b,\pm}(w)=b(\omega\pm a)(b(\e^w-1))/2$, where $b=1,2$. The plus sign counts an odd number of points and the minus sign counts a positive even number. Then the half-line convolution equations are
+\begin{equation}\label{eq:fail}
+ 1-f=W_{2,+}*g+W_{1,-}*f,\qquad
+ 1-g=W_{2,-}*g+W_{1,+}*f .
+\end{equation}
+
+Indeed, for a fixed total mass $s$, look for the first failure position from small to large points. Since every point no greater than $1/2$ passes, the failure position, if it exists, can be selected. Suppose the total mass of the smaller points that have passed is $r$, and the failed rule is $bp>1+r$. Then all remaining large points exceed $(1+r)/b$. In reconstructing the configuration, the separation for $b=1$ is evident. When $b=2$, the largest point of the small configuration satisfies the weak condition and is at most $(1+r)/2$, so there is no ordering conflict in this case either.
+
+For any bounded interval of positive total mass, first choose $T$ above its upper endpoint. On $(0,T]$, expand by the set of large points using the Poisson multipoint selection formula \cite[equations (1.9), (1.10)]{Last}. Ordered distinct $k$-tuples must be divided by $k!$. Each failed configuration has a unique set of large points, and $k\le 2s$. The remaining and original configurations both have total-mass density $c/T$ on the interval in use. Success of the remaining configuration already forces its largest point to lie within the separation boundary, so no additional empty-interval probability is introduced. The density of the total mass $s-r$ of the large points is
+$b(\omega\pm a)(b(s-r)/(1+r))/(2(1+r))$. Changing to $\dd\log(1+r)$, when the largest point has a strong test, an odd number of large points means the failure point has a strong test and the remaining configuration starts with a weak test, while an even number gives the reverse. For a weak test at the largest point, the two cases are interchanged. Comparison of the total-mass densities first establishes \eqref{eq:fail} almost everywhere. Each kernel is locally integrable on finite intervals, and $f,g$ are continuous and bounded, so the corresponding half-line convolutions are continuous and the equations hold everywhere.
+
+When $s\le1/2$, $f=1$, and when $s\le1$, $g=1$. For $1/2<s\le3/2$, the positive-even-count term in the first equation is empty; only a single point contributes in the odd-count term, and the needed values of $g$ are all 1. Thus
+\[
+ f(\log(1+s))=1-\int_{\log(3/2)}^{\log(1+s)}
+                     \frac{\dd u}{\e^u-1}=1-\log\frac{3s}{1+s}.
+\]
+Hence when $1/5\le v\le1/3$, $F(v)=1-\log(3-6v)$. This can also be checked directly from the largest point. The term for $i\ge3$ is at most $1+2/i\le5/3$, so one need only require that the largest point be below $z=1/(3-6v)>1/2$. Conditional on $S\le1$, decomposition at the largest point yields $\Prob(p_1>z\mid S\le1)=\int_0^{1/z-1}(1+u)^{-1}\dd u=-\log z$. This finite-interval calculation is consistent with the two renewal proofs at the endpoint.
+
+\begin{thebibliography}{4}
+\raggedright
+\bibitem{ABT} R. Arratia, A. D. Barbour and S. Tavaré.
+The Poisson--Dirichlet distribution and the scale-invariant Poisson process.
+\emph{Combin. Probab. Comput.} \textbf{8} (1999), 407--416. \doi{10.1017/S0963548399003910}.
+\bibitem{Handa} K. Handa. The two-parameter Poisson--Dirichlet point process.
+\emph{Bernoulli} \textbf{15} (2009), 1082--1116. \arxiv{0705.3496v3}.
+\bibitem{LS} J. D. Lichtman. A modification of the linear sieve, and the count of twin primes. \arxiv{2109.02851v2}, 2024.
+\bibitem{Last} G. Last. Stochastic analysis for Poisson processes.
+\arxiv{1405.4416v1}, 2014.
+\end{thebibliography}
+\end{document}
