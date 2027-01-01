@@ -1,0 +1,1478 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=29mm,headheight=15pt]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdfauthor={Pengcheng Chen},pdftitle={Endpoint Laws for Alternating Prefix Constraints on Poisson--Dirichlet Partitions}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title{\bfseries Endpoint Laws for Alternating Prefix Constraints on Poisson--Dirichlet Partitions}
+\author{Pengcheng Chen}
+\date{January 1, 2027}
+\newcommand{\PD}{\mathrm{PD}}
+\newcommand{\EE}{\mathsf E}
+\newcommand{\OO}{\mathsf O}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\mass}[1]{\lVert #1\rVert}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $(p_i)$ be a ranked Poisson--Dirichlet partition of parameter one.
+For $b>1$ we bound the prefix sum before position $i$ plus $(b+1)p_i$ by $1/(1-r)$ at every odd position, or at every even position with $bp_1\le1/(1-r)$.
+The two probabilities have the same exponent $\alpha(b)$ as $r\downarrow0$.
+We give both leading constants and a power saving for each fixed $b$.
+The exponent is real analytic and strictly increasing. A return equation selects it from two classical advanced differential equations.
+Removing the bound on $p_1$ in the even rule changes the exponent to $\min(1,\alpha(b))$, with a logarithmic factor at the transition.
+For each integer $m\ge1$, the coefficient of $r^{\alpha(b)}$ in the unrestricted even expansion vanishes at exactly one threshold with $m<\alpha(b)<m+1$.
+At $b=2$ the two constrained probabilities are asymptotic to $Kr^2$ and $2Kr^2$, where $K=(1-\e^{-\gamma}-\e^{-2\gamma}/4)^{-1}$.
+The unrestricted even probability then begins with $2\e^\gamma(\E p_1)r+Kr^2\log(1/r)$.
+We also compute the finite quadratic term. A single-threshold version gives an asymptotic with a relative power saving for the generalized Dickman function $\rho_a$ of Sarajian and Weingartner at every fixed $a>0$, including parameters in $(0,1)$ for which their general estimate gives only the order of magnitude.
+\end{abstract}
+
+\section{Three prefix constraints}\label{sec:intro}
+Let $p_1>p_2>\cdots$ be the ranked parts of a Poisson--Dirichlet partition of parameter one, written $\PD(1)$ or $\PD(0,1)$ in two-parameter notation.
+For a fixed real $b>1$, put
+\[
+ L_i^{(b)}=\sum_{j<i}p_j+(b+1)p_i,\qquad
+ B_o=\sup_{i\ {\rm odd}}L_i^{(b)},\quad
+ B_e=\sup_{i\ {\rm even}}L_i^{(b)},\quad
+ B_-=\max(bp_1,B_e).
+\]
+All three statistics lie in $[1,b+1]$, since $L_i^{(b)}\to1$.
+For $0<r<1$ write
+\[
+ H_b(r)=\Prob(B_o\le(1-r)^{-1}),\quad
+ G_b(r)=\Prob(B_-\le(1-r)^{-1}),\quad
+ J_b(r)=\Prob(B_e\le(1-r)^{-1}).
+\]
+At $r=1$ define all three probabilities to be 1.
+We study the small probabilities at $r\downarrow0$.
+
+The distinction between the two even events comes from the linear sieve.
+For example let $d=q_1\cdots q_k>1$ be squarefree, with primes in decreasing order, and use the finite partition $p_i=\log q_i/\log d$, padded by zeros.
+For $D\ge d$ the upper linear sieve support in \cite[(3.1)]{LS} requires
+$q_1\cdots q_{i-1}q_i^3\le D$ at odd indices, and the lower support requires these inequalities at even indices.
+Both require $q_1^2\le D$.
+The first odd test implies the latter bound, but the even tests leave it separate.
+The two supports thus correspond to $B_o$ and $B_-$ at $b=2$ and cutoff $\log D/\log d$.
+Our results concern continuous partitions. The parameter $b$ specifies an inequality, and we make no identification of $b$ with sieve dimension.
+
+\subsection{Main results}
+Let $\gamma$ be Euler's constant and $c=\e^{-\gamma}$.
+
+\begin{thm}\label{thm:both}
+There is a positive real analytic function $\alpha$ on $(1,\infty)$ with $\alpha'(b)>0$ and $\alpha(b)\to\infty$ as $b\to\infty$.
+For each fixed $b>1$ there are $K_b^{-}>K_b>0$ and $\epsilon_b>0$ such that
+\begin{equation}\label{eq:both}
+\begin{aligned}
+ H_b(r)&=K_b r^{\alpha(b)}+O_b(r^{\alpha(b)+\epsilon_b}),\\
+ G_b(r)&=K_b^- r^{\alpha(b)}+O_b(r^{\alpha(b)+\epsilon_b}).
+\end{aligned}
+\end{equation}
+Equation~\eqref{eq:root} selects the exponent, and \eqref{eq:constants} gives both constants.
+For each integer $n\ge2$ there is exactly one $b_n\ge2$ with $\alpha(b_n)=n$. It is algebraic and admits a positive polynomial pair for the two absorbing boundaries. In particular $b_2=2$, and $b_3$ is the root in $(5/2,8/3)$ of $3b^3-9b^2+8=0$.
+\end{thm}
+
+\begin{thm}\label{thm:remove}
+Let $\kappa=b/(b-1)$ and write $\alpha=\alpha(b)$.
+There is a unique $b_*\in(1,2)$ with $\alpha(b_*)=1$.
+For fixed $b>1$,
+\begin{equation}\label{eq:regimes}
+ J_b(r)\sim
+ \begin{cases}
+ \displaystyle\left(K_b^-+K_b\int_{\kappa}^{\infty}
+          \frac{z^{\alpha-1}}{z-1}\dd z\right)r^\alpha,& b<b_*,\\[5pt]
+ K_b r\log(1/r),& b=b_*,\\[3pt]
+ \displaystyle A_b r,& b>b_*,
+ \end{cases}
+\end{equation}
+where $A_b=\E[(B_o-1)^{-1}]=2/(c\Delta_b(1))$ in the last case, with $\Delta_b$ defined in \eqref{eq:Delta}.
+\end{thm}
+
+\begin{thm}\label{thm:tail}
+At $b=2$ let
+\[
+ K=(1-c-c^2/4)^{-1},\qquad
+ \ell_{\rm GD}=\E p_1,\qquad
+ D_0=\int_0^1\frac{H_2(u)-Ku^2}{u^3}\dd u .
+\]
+Here $\ell_{\rm GD}$ is the Golomb--Dickman constant and the integral converges absolutely.
+With $\epsilon=10^{-11}$,
+\begin{equation}\label{eq:linear}
+\begin{aligned}
+ H_2(r)&=Kr^2+O(r^{2+\epsilon}),\qquad
+ G_2(r)=2Kr^2+O(r^{2+\epsilon}),\\
+ J_2(r)&=\frac{2\ell_{\rm GD}}{c}r
+       +Kr^2\log(1/r)+D_0r^2+O(r^{2+\epsilon}).
+\end{aligned}
+\end{equation}
+The finite term also satisfies \eqref{eq:finite}.
+In terms of the right endpoint of the reciprocals, as $v\downarrow0$,
+\begin{equation}\label{eq:tail}
+\begin{aligned}
+ \Prob\{(2B_o)^{-1}>1/2-v\}&=4Kv^2+O(v^{2+\epsilon}),\\
+ \Prob\{(2B_-)^{-1}>1/2-v\}&=8Kv^2+O(v^{2+\epsilon}),\\
+ \Prob\{(2B_e)^{-1}>1/2-v\}
+ &=\frac{4\ell_{\rm GD}}{c}v+4Kv^2\log(1/v)\\
+ &\quad+4(D_0-K\log2)v^2+O(v^{2+\epsilon}).
+\end{aligned}
+\end{equation}
+\end{thm}
+
+The scale change is $r=2v$. Continuity at each positive allowance is proved in Section~\ref{sec:exits}.
+One can already see a first-order contribution for $B_e$ from $B_e-1\le2(1-p_1)$.
+At $b=2$, if $q=r/(1-r)<1$, the event $p_1>1-q/2$ suffices and has probability $-\log(1-q/2)$ by \eqref{eq:select}. It is absent for $B_-$ when $q$ is small.
+
+For integer $\alpha=n\ge1$ the expansion of $J_b$ contains $K_br^n\log(1/r)$ by Corollary~\ref{cor:integer}.
+Between consecutive integers the behavior is different.
+
+\begin{thm}\label{thm:cancel}
+Suppose $\alpha=\alpha(b)$ is not an integer and put $m=\lfloor\alpha\rfloor$, $\kappa=b/(b-1)$.
+For every $0<\epsilon<\min(\epsilon_b,m+1-\alpha)$,
+\begin{equation}\label{eq:fractional}
+ \begin{aligned}
+ J_b(r)&=\sum_{j=1}^m M_b(j)r^j+C(b)r^\alpha+O_{b,\epsilon}(r^{\alpha+\epsilon}),\\
+ C(b)&=K_b^-+K_b\sum_{k=1}^\infty\frac{\kappa^{\alpha-k}}{k-\alpha},
+ \qquad M_b(j)=\int_0^1 H_b(u)u^{-j-1}\dd u\quad(1\le j\le m) .
+ \end{aligned}
+\end{equation}
+When $m=0$ the sum over $j$ is empty and $C(b)>0$.
+Set $b_1=b_*$. In each interval $b_m<b<b_{m+1}$ with $m\ge1$, the coefficient $C(b)$ has exactly one zero. At that zero $C'(b)>0$.
+\end{thm}
+
+The theorem concerns the coefficient of $r^\alpha$. At a cancellation it gives a power saving after the integer powers through $r^m$ and leaves the next nonzero term undetermined.
+
+\subsection{Context and method}
+Handa \cite[Theorems 2.1 and 5.4]{Handa} gives the correlation functions and the joint law of finitely many leading parts.
+For fixed $r$, a strong test can fail only at $i<b(1-r)/r$, since $p_i\le1/i$. A fixed truncation cannot work for all small $r$.
+For instance, at $b=2$ take $q=r/(1-r)=1/n$ and the first $n$ parts close to $1/n$ with sufficiently small remaining mass.
+For odd $n\ge3$ the first odd failure is at $n$, since each earlier odd index has at least two large parts to its right.
+This configuration has positive probability by the Poisson construction below, putting $n$ points close to $1/(2n)$, excluding other points above a small cutoff and requiring small mass below it.
+
+Iwaniec \cite[(5.2), (5.4)--(5.8)]{Iwaniec} studied $(yQ)'=a_0 Q+a_1 Q(y+1)$, including integral representations, Taylor subtractions and polynomial cases. Our parameters are $(a_0,a_1)=(\lambda,\pm1)$.
+In the special case $\lambda=2$ his pair in (6.10)--(6.11) at sieve dimension one is exactly $V_2,W_2$ below. The relation following his (6.18) gives $V_2(2)=-V_2(1)$.
+Even the determinant formed from values at consecutive arguments has a precedent in the two equations following (7.12)--(7.13) on p.~196, there with coefficients $(\varkappa,\pm\varkappa)$ in Iwaniec's notation for the sieve dimension and a different boundary normalization.
+Here the jump rate stays fixed and we vary $\lambda$ to find a probability law for returns.
+Bradley \cite[Definition 1 and Proposition 1]{Bradley} treats the two advanced equations used here, including the power normalization and polynomial cases.
+Sarajian and Weingartner \cite[Theorems 3 and 5 and Lemma 17]{SW} study the all-position constraint, its scalar transform and the intersection of the two sieve supports.
+Section~\ref{sec:zero} identifies their real zero in our notation.
+The first descent in our construction concerns that all-position problem.
+For the alternating problem, a path at the same height can return or exit according to its phase.
+The return transform couples the two scalar solutions at two different heights.
+This gives an exponent strictly below the all-position exponent $\Lambda_b$, two distinct leading constants and, on removing the largest-point bound, the three regimes in \eqref{eq:regimes}.
+
+Sections~\ref{sec:exits}--\ref{sec:renew} develop the exit representation and renewal estimate.
+Section~\ref{sec:poly} treats the critical parameter and polynomial pairs.
+Sections~\ref{sec:deletion} and~\ref{sec:two} evaluate the effect of deleting the first inequality and the constants at $b=2$.
+Section~\ref{sec:single} gives the single-threshold result. Appendix~\ref{sec:explicit} quantifies the error exponent.
+Appendices~\ref{sec:three} and~\ref{sec:failure} give a second evaluation by cycle occupation and a comparison using first failure.
+
+
+\section{From total mass to exit time}\label{sec:exits}
+\subsection{Conditioning by scale}
+On $(0,1]$ take a Poisson process of intensity $\dd x/x$, with points $x_1>x_2>\cdots$ and total $S=\sum_i x_i$.
+Under $S\le1$, $(x_i/S)$ has law $\PD(1)$, independently of the uniform scale $S$.
+See Arratia, Barbour and Tavar\'e \cite{ABT}, James, Orbanz and Teh \cite[Proposition 4.5]{JOT} and Bernal, Flores and Jaramillo \cite[Lemma 3.3]{BFJ}.
+We record the normalization because the exit calculation uses the unrestricted density of the total.
+
+Under the unconditioned law $\E S=1$, $\E S^2=3/2$, and $S$ has all positive exponential moments.
+The Poisson Laplace functional gives
+\[
+ E(t)=\int_0^t(1-\e^{-u})\,\frac{\dd u}{u},\qquad
+ \psi(t)=\E\e^{-tS}=\exp(-E(t)).
+\]
+For $0<a\le1$, the event $S\le a$ forces the interval $(a,1]$ to be empty.
+This has probability $a$, and rescaling the remaining points by $1/a$ restores the original law.
+Keeping an arbitrary event of the normalized partition in this argument shows that $S$ has constant density $\Prob(S\le1)$ on $(0,1)$, and is independent of the partition under $S\le1$.
+Hence $\lim_{t\to\infty}t\psi(t)=\Prob(S\le1)$.
+On the other hand,
+\[
+ \sum_{k=1}^n\frac1k
+ =\int_0^n(1-(1-u/n)^n)\,\frac{\dd u}u .
+\]
+In the difference with $E(n)$ the integrand is bounded by 1 on $(0,1)$ and by $\e^{-u}/u$ on $(1,n)$.
+Dominated convergence followed by squeezing between consecutive integers gives $E(t)-\log t\to\gamma$. The density is therefore $c$.
+On scaling to $(0,T]$, for total mass $0<s<T$ the joint law is $(c/T)\dd s$ times the normalized partition law.
+
+Here is a direct check of the identification of that law.
+Apply the multivariate Mecke formula \cite[(1.9)--(1.10)]{Last} to ordered distinct points $u_1,\ldots,u_k$ in $(0,1]$. Let $r$ be the remaining total.
+On $s=r+\sum u_j\le1$ the resulting measure is $c\dd r\prod_j\dd u_j/u_j$.
+The change $u_j=sv_j$, $r=s(1-\sum v_j)$ has absolute Jacobian $s^k$.
+Integrating over $0<s<1$ and dividing by $c$ yields the conditional correlation measure
+\[
+ \ind_{\{\sum v_j<1\}}\prod_{j=1}^k\frac{\dd v_j}{v_j}\qquad(v_j>0).
+\]
+This is \cite[(2.3)]{Handa} at parameters $(0,1)$.
+There are at most $\lfloor1/a\rfloor$ masses in $[a,1]$ for $0<a<1$.
+Counts in finitely many disjoint subintervals therefore have a polynomial probability generating function. All its derivatives at the all-ones vector are determined by the correlation measures. Letting $a\downarrow0$ determines the process.
+
+Decomposition at the largest point gives $S\overset{\rm d}=V(1+S')$, where $V$ is uniform on $(0,1)$ and independent of the copy $S'$ of $S$. In particular $S$ has a density.
+Given $x_i$ and all larger points, $r_i=\sum_{j>i}x_j$ has law $x_i S'$ by independence of successive exponential gaps in logarithmic coordinates.
+For fixed $q>0$ and any fixed $d>0$, equality in the test $dp_i-\sum_{j>i}p_j\le q$ means
+$d x_i-r_i=q(\sum_{j\le i}x_j+r_i)$.
+This determines $r_i$ uniquely, a null event even after conditioning on $S\le1$.
+All candidate differences tend to zero. A positive supremum is attained, so a countable union suffices.
+This proves the asserted continuity and justifies changing strict inequalities at positive allowances.
+
+One more consequence of the same calculation is a deletion formula.
+If $P^{(i)}$ is the decreasing remainder after deleting $p_i$ and dividing by $1-p_i$, then for nonnegative measurable $\Phi$,
+\begin{equation}\label{eq:select}
+ \E\sum_i \Phi(p_i,P^{(i)})=\int_0^1 \E\Phi(x,P)\frac{\dd x}{x},
+ \qquad P=(p_i)_{i\ge1}\sim\PD(1).
+\end{equation}
+Indeed in the one-point Mecke formula \cite[(1.7)]{Last} retain the normalized remainder when writing its mass as $m$ and the selected point as $z$.
+On $s=m+z\le1$ the measure is $c\dd m\dd z/z$ times the independent partition law.
+The change $(z,m)=(sx,s(1-x))$ gives $c\dd s\dd x/x$.
+Integrate in $s$ and divide by $c$. This is also the usual deletion identity after undoing size bias \cite[Corollary 5]{GHP}.
+
+\subsection{Scanning upwards}
+For $q=r/(1-r)$ let $s=1/q$ and $w=\log(1+s)=-\log r$.
+Scale the parts to $u_i=sp_i$, and put $a_i=\sum_{j>i}u_j$.
+The strong and weak tests at position $i$ are
+\[
+ bu_i\le1+a_i,\qquad (b-1)u_i\le1+a_i ,
+\]
+respectively. A strong pass implies a weak pass at the next smaller point by
+$bu_{i+1}\le bu_i\le1+u_{i+1}+a_{i+1}$.
+Thus $H_b$ tests alternately starting strong at the largest point. Starting weak gives exactly $G_b$, since the first weak test is $bp_1\le1+q$.
+
+Extend the process to $(0,\infty)$ and call it $\mathcal X$. Scan upwards starting at $x=1/b$, with time $t=\log(bx)$ and height
+\[
+ Y_t=\frac{1+\sum_{p\in\mathcal X,\ p\le x}p}{x}.
+\]
+The initial height is $b+S'$ with an unconditioned copy of $S$ independent of the points above $1/b$. All smaller points automatically pass.
+Between points $\dot Y=-Y$. Points arrive at rate one, raise the height by one and flip the phase.
+Ignoring killing and the phase, $Y_t-b\e^{-t}$ is the stationary Dickman Ornstein--Uhlenbeck process with unit parameters \cite[Theorem 3.1]{GKLP}. Its random part is a sum of exponentially decaying jumps over the whole past in logarithmic time.
+Phase $\EE$ means the next test is weak and phase $\OO$ means it is strong.
+The thresholds are $b_{\EE}=b-1$ and $b_{\OO}=b$.
+Exit on descending continuously to the current threshold.
+A jump exactly at the threshold has probability zero. Every surviving jump lands above the new threshold.
+
+Run the two initial phases separately and add their probability measures.
+Let $R_i$ denote the resulting finite-exit time measure in phase $i$.
+At a finite upper cutoff $T>1/b$ only finitely many points lie in $(1/b,T]$.
+The terminal phase is the phase just after the last such point, or the initial phase if there is none.
+For this parity count alone we continue flipping phases at all scanned points even after an exit. Survival up to $T$ is not required.
+This phase and the parity of the finite number of scanned points specify the initial phase uniquely.
+We assign no parity to the infinitely many smaller points.
+
+\begin{lem}\label{lem:exit}
+Write $\kappa=b/(b-1)$ and $a=\log\kappa$. On $w>0$ the two time measures satisfy
+\begin{equation}\label{eq:exit}
+ R_{\EE}(\dd(w+a))=c(b-1)H_b(\e^{-w})\dd w,\qquad
+ R_{\OO}(\dd w)=cbG_b(\e^{-w})\dd w .
+\end{equation}
+There is no earlier mass in either phase.
+\end{lem}
+\begin{proof}
+Take a bounded nonempty Borel set $C\subset(0,\infty)$ of total masses, and $T$ larger than both $\sup C$ and $(1+\sup C)/(b-1)$.
+An exit in phase $i$ with no further point before $T$ occurs at $x=(1+s)/b_i$ for total mass $s$.
+Conversely, a passing point $p>1/b$ in pre-jump phase $j$ satisfies $b_jp\le 1+\sum_{q'<p}q'$, or $Y_{t-}\ge b_j$.
+As height decreases between jumps, successful paths have not exited before any scanned point.
+The largest point satisfies $(b+1)u_1\le1+s$ for a strong start and $bu_1\le1+s$ for a weak one, placing the prescribed exit after it.
+The two terminal phases are respectively $\EE$ and $\OO$.
+If no point exceeds $1/b$, either test sequence passes and the path descends directly from the specified initial phase.
+
+Let $\sigma$ be the exit time and $X_\sigma=\e^\sigma/b$ its position.
+By the strong Markov property the probability of no further point up to $T$ is $X_\sigma/T$ on the specified exits.
+On setting $F_{\EE}=H_b$, $F_{\OO}=G_b$ and writing $i_t$ for the phase, each successful configuration is counted once, so
+\[
+ \sum_{j\in\{\EE,\OO\}}\E_j\!\left[
+ \ind_{\{\sigma<\infty,\,i_\sigma=i,\,b_iX_\sigma-1\in C\}}\frac{X_\sigma}{T}\right]
+ =\frac{c}{T}\int_C F_i((1+s)^{-1})\dd s .
+\]
+Each expectation starts at $b+S'$, and the left integrand is zero off the indicated event.
+Now $t=w+\log(b/b_i)$ and $\dd s=b_i x\dd w$, giving \eqref{eq:exit}.
+The earliest possible times are $a$ and 0 respectively. Equality requires zero initial Poisson mass, a null event.
+\end{proof}
+
+\section{Two scalar equations and a first zero}\label{sec:zero}
+\subsection{Normalization and analytic continuation}
+For the free height process the drift is $-y$ and jumps of size one arrive at rate one.
+The phase generator is
+\[
+ (\LL \phi)_i(y)=-y\phi_i'(y)+\phi_j(y+1)-\phi_i(y),\qquad j\ne i .
+\]
+To solve $(\LL+\lambda)\phi=0$ we use the sum and difference of the components.
+The two scalar functions for $y>0$ are
+\begin{equation}\label{eq:VW}
+\begin{aligned}
+ V_\lambda(y)&=\frac{1}{\Gamma(-\lambda)}
+ \int_0^\infty \e^{-yt+E(t)} t^{-\lambda-1}\dd t
+ &&(\Re\lambda<0),\\
+ W_\lambda(y)&=\E[(y+S)^{\lambda-2}]
+ &&(\lambda\in\mathbb C).
+\end{aligned}
+\end{equation}
+These are the functions $q^*$ of Bradley \cite[(1.1), Definition 1 and Proposition 1]{Bradley} with one forward shift of size 1, unshifted coefficient $\lambda-1$ and shifted coefficient $+1$ or $-1$.
+The sums of the coefficients are $\lambda$ and $\lambda-2$, respectively.
+For $W$ the integral with kernel $\e^{-yt-E(t)}t^{1-\lambda}/\Gamma(2-\lambda)$ holds when $\Re\lambda<2$.
+See also Wheeler \cite{Wheeler} for the history of related equations.
+For scalar first passage Novikov \cite[Theorems 2 and 3, Russian edition]{Novikov} gives a Laplace transform and the existence of a positive exponential moment.
+Use the negative of the height, mean reversion rate one and driving process $-N_t$ with unit Poisson rate. For a start $-y$ and target $-d$ with $y>d>0$, condition (22) reduces to $0>-d$ and the negative part of the driving process at time 1 has all moments.
+In this specialization (8) on p.~342 of the Russian original of \cite{Novikov} gives $\varphi(u)=-E(u)$. For $s>0$ the definition before Lemma 1 on p.~343 then gives $H(s,-y)=\Gamma(s)V_{-s}(y)$. The change of normalization in Theorem 2 cancels in the quotient.
+For a different partition problem, \cite[Theorem 6.1]{IT} uses the same free descent from 1 to a level in $(0,1]$ and resets the height at a later arrival.
+Related crossing transforms occur in Borovkov and Novikov \cite[(4), (10)]{BN}.
+Their Theorem 1 assumes a positive transform parameter and $\varphi(K)=+\infty$. For the negative of our free height the formal cumulant there is $-E(t)$ at an infinite upper endpoint. We derive the positive exponential moments used here directly.
+
+Write $\e^{E(t)}=\sum_{k\ge0}a_k t^k$ near zero.
+For $N\ge0$ and $\Re\lambda<N+1$ we use the following real-axis continuation, with $(z)_k$ the rising factorial,
+\begin{equation}\label{eq:continue}
+ \begin{aligned}
+ V_\lambda(y)&=\sum_{k=0}^N a_k(-\lambda)_k y^{\lambda-k}\\
+ &\quad+\frac{1}{\Gamma(-\lambda)}
+ \int_0^\infty \e^{-yt}\left(\e^{E(t)}-\sum_{k=0}^N a_k t^k\right)t^{-\lambda-1}\dd t .
+ \end{aligned}
+\end{equation}
+The whole subtraction is damped by $\e^{-yt}$. Its remainder is $O_N(t^{N+1})$ at zero, and $\e^{E(t)}=O(1+t)$ at infinity.
+Thus on $\Re y>0$ the integral is locally uniformly convergent, including after any fixed number of parameter derivatives on compact subsets of the stated domain.
+The identity follows first in $\Re\lambda<0$ by the gamma integral. The formulas for different $N$ agree on overlaps and $1/\Gamma$ is entire.
+This gives joint holomorphy for all $\lambda$ and $\Re y>0$, using the principal logarithm.
+For $W$ the same assertion follows from the moments of $S$ and the lower bound on $\Re y$ on compact sets.
+
+For real $y\to\infty$, uniformly in each compact complex parameter set,
+\begin{equation}\label{eq:growth}
+ V_\lambda(y)=y^\lambda(1+O(1/y)),\qquad
+ W_\lambda(y)=y^{\lambda-2}(1+O(1/y)).
+\end{equation}
+In \eqref{eq:continue} choose $N$ with $\sup\Re\lambda<N+1$. The remainder from $0<t<1$ is $O(y^{\Re\lambda-N-1})$ by $v=yt$, while the tail decays exponentially.
+For $W$, bound $(1+S/y)^{\lambda-2}-1$ by $C(S/y)(1+S)^m$ with fixed $m$ on the compact set and average.
+Differentiation in $y$ and integration by parts in $t$ using $tE'(t)=1-\e^{-t}$ in the initial integral domains give
+\begin{equation}\label{eq:scalar}
+ \begin{aligned}
+ yV_\lambda'(y)&=(\lambda-1)V_\lambda(y)+V_\lambda(y+1),\\
+ yW_\lambda'(y)&=(\lambda-1)W_\lambda(y)-W_\lambda(y+1).
+ \end{aligned}
+\end{equation}
+They hold for all $\lambda$ by continuation. Primes here denote height derivatives.
+Averaging $V_\lambda(y+S)$ first in $\Re\lambda<0$ cancels $\e^{E(t)}$ against $\psi(t)$.
+By the compact bounds in \eqref{eq:growth} the expectation continues as well, so
+\begin{equation}\label{eq:average}
+ \E V_\lambda(y+S)=y^\lambda\qquad(y>0).
+\end{equation}
+
+
+\subsection{Free descent}
+For any $d>0$ let $T_d$ be the first continuous descent of the free process to $d$ starting from $y\ge d$, with $T_d=0$ at $y=d$.
+Write $N_t$ for the Poisson jump count.
+Set
+\[
+ \Lambda_d=\inf\{\lambda>0: V_\lambda(y)=0\ \text{for some }y\ge d\},
+\]
+initially allowing an infinite infimum.
+
+\begin{lem}\label{lem:zero}
+For every $d>0$, $0<\Lambda_d<\infty$, $V_{\Lambda_d}(d)=0$ and $V_{\Lambda_d}(y)>0$ for $y>d$.
+For $0\le\lambda<\Lambda_d$,
+\begin{equation}\label{eq:stop}
+ \E_y\e^{\lambda T_d}=\frac{V_\lambda(y)}{V_\lambda(d)},\qquad
+ \E_y[(-1)^{N_{T_d}}\e^{\lambda T_d}]
+       =\frac{W_\lambda(y)}{W_\lambda(d)}.
+\end{equation}
+For $y>d$ the first moment in \eqref{eq:stop} diverges as $\lambda\uparrow\Lambda_d$.
+The function $d\mapsto\Lambda_d$ is strictly increasing.
+\end{lem}
+\begin{proof}
+Since $V_0=1$, continuity and \eqref{eq:growth} give $\Lambda_d>0$.
+For $0\le\lambda<\lambda'<\Lambda_d$, continuity from $V_0=1$ shows that $V_{\lambda'}$ is positive on $[d,\infty)$ with positive infimum.
+Stop $\e^{\lambda't}V_{\lambda'}(Y_t)$ at $T_d\wedge t$.
+By \eqref{eq:scalar} this preserves its expectation. Localization at bounded times is legitimate because $\sup_{u\le t}Y_u\le y+N_t$ and the functions have polynomial growth on $[d,\infty)$.
+The positive infimum and monotone convergence for $\e^{\lambda'(T_d\wedge t)}$ now give almost sure descent and $\E_y\e^{\lambda'T_d}<\infty$.
+For the smaller exponent use the two martingales from \eqref{eq:scalar}, inserting $(-1)^{N_t}$ for $W_\lambda$.
+On $[d,\infty)$ both absolute values $|V_\lambda|,|W_\lambda|$ are bounded by $C V_{\lambda'}$.
+The part still running at $t$ contributes at most $C\e^{-(\lambda'-\lambda)t}V_{\lambda'}(y)$ in absolute value. This proves \eqref{eq:stop}.
+
+Take $y=d+1$ and choose $h>0$ so small that
+$\e^{-h}(d+1)>d$ and $\e^{-h}(d+2)>d+1$.
+At least one jump per interval of length $h$ keeps the height above $d$ and restores at least $d+1$ at each endpoint.
+Thus $\Prob_{d+1}(T_d>nh)\ge(1-\e^{-h})^n$.
+Finiteness of all positive exponential moments would contradict this bound, so $\Lambda_d<\infty$.
+
+By \eqref{eq:growth} zeros with parameters close to $\Lambda_d$ cannot escape to infinity.
+Compactness gives a zero at $\Lambda_d$ and $V_{\Lambda_d}\ge0$ on $[d,\infty)$.
+An interior zero would have derivative zero and hence, by \eqref{eq:scalar}, would propagate to all its positive integer translates. This contradicts \eqref{eq:growth}.
+The zero is therefore at $d$ only, proving the divergence in \eqref{eq:stop}.
+For $d'>d$ the function $V_\lambda$ is strictly positive on $[d',\infty)$ for $0\le\lambda\le\Lambda_d$.
+The uniform asymptotic and compactness extend this positivity to a slightly larger parameter interval. Thus $\Lambda_{d'}>\Lambda_d$.
+\end{proof}
+
+There is an exact identification with the scalar transform of Sarajian and Weingartner \cite[(8), Lemma 17]{SW}. For $a>0$ their entire function $g_a$ has the representation
+\[
+ g_a(s)=\frac{1}{a^{s+1}\Gamma(s)}
+       \int_0^\infty t^s\exp(-t/a+E_1(t))\dd t
+       \qquad(\Re s>0).
+\]
+Writing $E_1(t)=\int_t^\infty \e^{-u}\dd u/u$, we have $E(t)=\gamma+\log t+E_1(t)$ by differentiation and the limit in Section~\ref{sec:exits}.
+Substitution in their integral gives
+\begin{equation}\label{eq:SW}
+ g_{1/d}(s)=c\, d^{s+1}V_{-s}(d)
+\end{equation}
+first for $\Re s>0$ and then by continuation.
+In particular $\Lambda_d$ equals their $\lambda_{1/d}$, the negative of the rightmost real zero.
+For a direct check of the half-plane, the first identity in \eqref{eq:stop} after multiplication by $V_\lambda(d)$ continues to $\Re\lambda<\Lambda_d$ by exponential integrability.
+A zero of $V_\lambda(d)$ there would imply $V_\lambda(y)=0$ for every $y\ge d$, contrary to \eqref{eq:growth}.
+Section~\ref{sec:single} treats the full boundary line.
+
+\section{The alternating return equation}\label{sec:return}
+At the first descent to $b$ an $\OO$ path exits, while an $\EE$ path starts a round at $(\EE,b)$.
+A jump-free interval of length $a=\log(b/(b-1))$ gives an exit in $\EE$.
+Otherwise the first jump ends between $b$ and $b+1$ in $\OO$.
+The process runs freely until it descends to $b$, giving a return in $\EE$ or an exit in $\OO$.
+This description includes a jump-free initial descent to $b$.
+All rounds terminate almost surely by Lemma~\ref{lem:zero}, and exit eventually occurs because each round has exit probability at least $\e^{-a}$.
+
+Write $\tau_b$ for the duration of one round.
+Let $P_b(\lambda), Q_{\EE}(\lambda), Q_{\OO}(\lambda)$ be the expectations of $\e^{\lambda\tau_b}$ restricted respectively to return, exit in $\EE$ and exit in $\OO$.
+Thus $Q_{\EE}(\lambda)=\e^{(\lambda-1)a}$.
+These expectations and the initial descent moment are finite for real $\lambda<\Lambda_b$. Indeed the first wait in a round is bounded, and \eqref{eq:stop} is bounded for post-jump heights in $[b,b+1]$. At the random initial height use \eqref{eq:average}.
+The transforms are holomorphic on $\Re\lambda<\Lambda_b$.
+
+For $0\le\lambda<\Lambda_b$, stop $(V_\lambda,V_\lambda)$ and $(W_\lambda,-W_\lambda)$ with weight $\e^{\lambda t}$ at the round end.
+One may stop first at the earlier of the first jump and time $a$, and then use \eqref{eq:stop} on the free segment.
+Suppressing the argument $\lambda$ of the transforms gives
+\[
+ \begin{aligned}
+ 1-P_b&=Q_{\EE}\frac{V_\lambda(b-1)}{V_\lambda(b)}+Q_{\OO},\\
+ 1-P_b&=Q_{\EE}\frac{W_\lambda(b-1)}{W_\lambda(b)}-Q_{\OO}.
+ \end{aligned}
+\]
+Consequently
+\begin{equation}\label{eq:D}
+ \begin{aligned}
+ D(b,\lambda)&=\frac{V_\lambda(b-1)}{V_\lambda(b)}
+             +\frac{W_\lambda(b-1)}{W_\lambda(b)},\\
+ 1-P_b(\lambda)&=\tfrac12 \e^{(\lambda-1)a}D(b,\lambda).
+ \end{aligned}
+\end{equation}
+
+\begin{prop}\label{prop:root}
+The equation
+\begin{equation}\label{eq:root}
+ D(b,\alpha(b))=0,\qquad 0<\alpha(b)<\Lambda_b
+\end{equation}
+has exactly one solution. It satisfies $\Lambda_{b-1}<\alpha(b)<\Lambda_b$, is real analytic in $b$ and has positive derivative.
+\end{prop}
+\begin{proof}
+Two early jumps followed by a jump-free descent give a return with positive probability.
+Thus $P_b$ is strictly increasing and $P_b(0)<1$.
+At the first zero, \eqref{eq:scalar} gives
+\[
+ -(b-1)^{1-\Lambda_b}V_{\Lambda_b}(b-1)
+   =\int_{b-1}^b y^{-\Lambda_b}V_{\Lambda_b}(y+1)\dd y>0.
+\]
+Hence $D(b,\lambda)\to-\infty$ as $\lambda\uparrow\Lambda_b$, proving existence and uniqueness by \eqref{eq:D}.
+At the root $V_\alpha(b-1)<0$, because $W_\alpha$ is positive.
+It follows that $\alpha>\Lambda_{b-1}$.
+
+Put $\alpha=\alpha(b)$ and $\mu(b)=P_b'(\alpha)>0$.
+Use the normalized functions
+\[
+ A(y)=V_\alpha(y)/V_\alpha(b),\qquad B(y)=W_\alpha(y)/W_\alpha(b).
+\]
+At the root,
+\begin{equation}\label{eq:derivatives}
+ \partial_\lambda D=-2\e^{-(\alpha-1)a}\mu(b),\qquad
+ \partial_b D=\frac{B(b-1)}{b}\{A(b+1)+B(b+1)\}>0 .
+\end{equation}
+The first identity follows from \eqref{eq:D}. For the second, $A(b)=B(b)=1$ and $A(b-1)=-B(b-1)$. Hence $(A+B)'(b-1)=0$ by \eqref{eq:scalar}.
+At fixed $\lambda$ only the two denominator derivatives remain, giving $B(b-1)(A'(b)-B'(b))$, as claimed.
+
+Choose $\alpha<\lambda_0<\Lambda_b$.
+Positivity of $V_\lambda$ for $0\le\lambda\le\lambda_0$ on $[b,\infty)$ persists on $[b-\delta,\infty)$ for some $\delta>0$, by compactness on the added interval.
+The implicit root thus stays in the admissible range for nearby thresholds.
+Joint analyticity and \eqref{eq:derivatives} give $\alpha'(b)=-\partial_b D/\partial_\lambda D>0$.
+Finally, \eqref{eq:growth} implies $\Lambda_d\to\infty$ as $d\to\infty$, by positivity for all $\lambda$ in any fixed compact positive interval including zero. The lower bound proves $\alpha(b)\to\infty$.
+\end{proof}
+
+
+\section{The two leading constants}\label{sec:renew}
+\subsection{A renewal estimate}
+We include the standard smoothing argument to specify how the exponent depends on the strip. For quantitative renewal estimates under a uniform component condition see Bardet, Christen and Fontbona \cite[Corollary 1]{BCF}.
+For a measure $\nu$ write $\widehat\nu(z)=\int\e^{-zt}\nu(\dd t)$ and use $*$ for convolution.
+
+\begin{lem}\label{lem:renew}
+Let $P$ be a probability on $(0,\infty)$ with a nonzero absolutely continuous component and mean $\mu$.
+Let $\eta,Q,\nu_0$ be finite positive measures on $[0,\infty)$, allowing zero measures.
+Suppose all four measures have a positive exponential moment.
+If
+\[
+ \nu=\nu_0+\eta*\left(\sum_{j\ge0}P^{*j}\right)*Q
+\]
+has a continuous density $u(t)$ for all sufficiently large $t$, with $\e^{-\rho t}u(t)$ nonincreasing there for some fixed $\rho>0$, then for some $\epsilon>0$,
+\[
+ u(t)=\mass{\eta}\mass Q/\mu+O(\e^{-\epsilon t}).
+\]
+Here $P^{*0}=\delta_0$.
+\end{lem}
+\begin{proof}
+For $\Re z>0$,
+$\widehat\nu=\widehat{\nu_0}+\widehat\eta\,\widehat Q/(1-\widehat P)$.
+An absolutely continuous component of mass $\rho_0>0$ gives $|\widehat P(i\xi)|<1$ for $\xi\ne0$ and, by the Riemann--Lebesgue lemma, $\limsup_{|\xi|\to\infty}|\widehat P(i\xi)|\le1-\rho_0$.
+Also
+\[
+ |\widehat P(a+i\xi)-\widehat P(i\xi)|
+ \le |a|\int t\e^{|a|t}P(\dd t).
+\]
+By the moment condition, compactness and $1-\widehat P(z)=\mu z+O(z^2)$ we may choose $b>0$ such that on $|\Re z|\le b$ the only possible pole is simple at zero, with residue $m=\mass\eta\mass Q/\mu$.
+The transform is uniformly bounded in this strip away from zero.
+
+Take a nonnegative smooth kernel of integral 1 compactly supported in $(0,1)$, and use $k_h(t)=h^{-1}k(t/h)$ and its reflection for $0<h\le1$.
+Two integrations by parts bound both transforms by $O(\min(1,h^{-2}|\Im z|^{-2}))$ throughout the strip.
+Since $\e^{-bt}\nu(\dd t)$ is finite, Fourier inversion applies to either convolution on $\Re z=b$.
+For fixed $h$ shift the line to $-b$. The horizontal integrals vanish, both kernel transforms are 1 at zero, and the integral of the absolute value of each kernel transform on the new line is $O(1/h)$ uniformly in $h$.
+The left and right averages are therefore both $m+O(\e^{-bt}/h)$.
+For sufficiently large $t$, monotonicity bounds the left average below by $\e^{-\rho h}u(t)$ and the right average above by $\e^{\rho h}u(t)$.
+This yields $u(t)=m+O(h+\e^{-bt}/h)$.
+Choose $h=\e^{-bt/2}$.
+\end{proof}
+
+\subsection{Applying the estimate to the exits}
+Write $\alpha=\alpha(b)$, $\mu(b)=P_b'(\alpha)$.
+Weight all time measures by $\e^{\alpha t}$.
+Let $\eta_{\EE},\eta_{\OO}$ be the two measures at the first descent to $b$, split according to arrival phase and summed over the two initial laws.
+Let $P,Q^*_{\EE},Q^*_{\OO}$ denote the weighted time measures for return and the two exits in one round.
+For example $P(C)=\E_{\EE,b}[\e^{\alpha\tau_b}\ind_{\{\tau_b\in C,\ \mathrm{return}\}}]$.
+Their masses are $1,Q_{\EE}(\alpha),Q_{\OO}(\alpha)$.
+On each initial free descent precisely one choice of initial phase arrives in $\EE$, the other in $\OO$.
+By \eqref{eq:stop} and \eqref{eq:average},
+\begin{equation}\label{eq:masses}
+ \mass{\eta_{\EE}}=\mass{\eta_{\OO}}=I_b
+  :=\frac{b^\alpha}{V_\alpha(b)},\qquad
+ Q_{\OO}(\alpha)=\e^{(\alpha-1)a}\frac{W_\alpha(b-1)}{W_\alpha(b)}.
+\end{equation}
+The last identity is the signed stopping equation with $P_b(\alpha)=1$.
+All measures just defined have positive exponential moments because $\alpha<\Lambda_b$.
+
+Every return requires at least two jumps. Their times $t_j$ in a returning round satisfy $b\e^{\tau_b}=b+\sum_j\e^{t_j}$, so $\tau_b\ge\log(1+2/b)$.
+Restrict to two sufficiently early jumps $0<t_1<t_2$ and no further jump before the returning descent.
+The pair has positive density on an open triangle, and $\log((b+\e^{t_1}+\e^{t_2})/b)$ has positive derivative in $t_2$.
+Thus $P$ has a nonzero absolutely continuous component and mean $\mu(b)$.
+
+Put $\widetilde R_i(\dd t)=\e^{\alpha t}R_i(\dd t)$, $\UU=\sum_{j\ge0}P^{*j}$.
+The strong Markov property gives the locally finite decompositions
+\[
+ \widetilde R_{\EE}=\eta_{\EE}*\UU*Q^*_{\EE},\qquad
+ \widetilde R_{\OO}=\eta_{\OO}+\eta_{\EE}*\UU*Q^*_{\OO}.
+\]
+By \eqref{eq:exit}, after removal of the tilt the densities are continuous and nonincreasing for $t>a$.
+We need no monotonicity across $a$.
+Lemma~\ref{lem:renew} gives the two density limits $I_bQ_i(\alpha)/\mu(b)$ with exponentially small errors.
+Evaluate at $t=w+a$ for $\EE$ and $t=w$ for $\OO$.
+Since $\e^{-\alpha a}Q_{\EE}(\alpha)/(b-1)=1/b$, this proves \eqref{eq:both} with
+\begin{equation}\label{eq:constants}
+ K_b=\frac{I_b}{cb\mu(b)},\qquad
+ \frac{K_b^-}{K_b}=\e^{(\alpha-1)a}\frac{W_\alpha(b-1)}{W_\alpha(b)} .
+\end{equation}
+In particular $K_b^{-}>K_b$ for every $b>1$. Indeed the ratio in \eqref{eq:constants} is the quotient of $y^{1-\alpha}W_\alpha(y)$ at $b-1$ and $b$, and its underlying function has derivative $-y^{-\alpha}W_\alpha(y+1)<0$ by \eqref{eq:scalar}.
+No uniformity in $b$ is claimed.
+
+\subsection{A Mellin identity}
+For real $0\le\lambda<\alpha$ the full exit moments are finite by the same decomposition, now with return mass $P_b(\lambda)<1$.
+Define
+\begin{equation}\label{eq:Delta}
+ \Delta_b(\lambda)=V_\lambda(b-1)+V_\lambda(b)\frac{W_\lambda(b-1)}{W_\lambda(b)}
+                 =V_\lambda(b)D(b,\lambda).
+\end{equation}
+Summing the geometric series gives the $\EE$ exit moment
+$b^\lambda Q_{\EE}(\lambda)/(V_\lambda(b)(1-P_b(\lambda)))$.
+By \eqref{eq:exit} and \eqref{eq:D},
+\begin{equation}\label{eq:Mellin}
+ M_b(\lambda):=\int_0^1 H_b(r)r^{-1-\lambda}\dd r
+ =\frac{2(b-1)^{\lambda-1}}{c\Delta_b(\lambda)} .
+\end{equation}
+In particular \eqref{eq:both} extends this Mellin transform, after subtraction of $K_b/(\alpha-\lambda)$, to $\Re\lambda<\alpha+\epsilon_b$.
+The right side is meromorphic there, interpreting it as a quotient after clearing $W_\lambda(b)$.
+Near the real root the denominator in \eqref{eq:Delta} is analytic and has a simple zero by \eqref{eq:derivatives}.
+Matching the coefficient and the constant term gives
+\begin{equation}\label{eq:finite}
+ \begin{aligned}
+ K_b&=-\frac{2(b-1)^{\alpha-1}}{c\Delta_b'(\alpha)},\\
+ D_{0,b}&:=\int_0^1\{H_b(u)-K_bu^\alpha\}\frac{\dd u}{u^{\alpha+1}}
+ =K_b\left(\frac{\Delta_b''(\alpha)}{2\Delta_b'(\alpha)}-\log(b-1)\right).
+ \end{aligned}
+\end{equation}
+Primes on $\Delta_b$ denote parameter derivatives. The integral is absolutely convergent by \eqref{eq:both}, and $D_0=D_{0,2}$.
+
+\section{Critical parameters and polynomial pairs}\label{sec:poly}
+At an integer $n\ge0$ the polynomial $V_n(y)=\sum_{k=0}^n a_k(-n)_k y^{n-k}$ is monic by \eqref{eq:continue}.
+For $n\ge2$ the polynomial $W_n(y)=\E(y+S)^{n-2}$ is monic too.
+Both have rational coefficients by the power series of $\exp(\pm E(t))$.
+The polynomial nature of the scalar solutions is classical \cite[pp.~180--185]{Iwaniec}, \cite[Definition 1]{Bradley}.
+The two boundary values select particular pairs.
+
+\subsection{Checking that a candidate root is admissible}
+If $V_n>0$ on $[b,\infty)$, then $n<\Lambda_b$.
+Indeed \eqref{eq:growth} and compactness extend this positivity to $n+\delta$ for some $\delta>0$.
+The positive lower bound for $V_{n+\delta}$ and bounded-time stopping give $\E_{b+1}\e^{(n+\delta)T_b}<\infty$.
+If $\Lambda_b\le n$, this contradicts the divergence in Lemma~\ref{lem:zero}.
+
+For $n=1$ we have $V_1(y)=y-1$ and $W_1(y)=j(y):=\E[(y+S)^{-1}]$ for $y>0$.
+In particular $1<\Lambda_b$ for $b>1$.
+The condition $\alpha(b_*)=1$ is
+\begin{equation}\label{eq:critical}
+ (b_*-1)j(b_*-1)=(2-b_*)j(b_*).
+\end{equation}
+On $(1,2)$ the left side increases strictly from zero by dominated convergence and monotonicity of $z/(z+S)$.
+The right side decreases strictly to zero, proving uniqueness. The root is approximately $1.31010424$.
+
+For $n=2$, $V_2(y)=y^2-2y+1/2$ and $W_2=1$.
+We have $V_2(1)=-1/2$, $V_2(2)=1/2$, and $V_2>0$ on $[2,\infty)$.
+Thus $\alpha(2)=2$. The polynomial pair in this case, with a convenient common normalization, is
+\begin{equation}\label{eq:h}
+ h_{\EE}(y)=(y-1)^2,\qquad h_{\OO}(y)=y(y-2).
+\end{equation}
+
+For $n=3$,
+\[
+ V_3(y)=(y-1)^3-\tfrac32(y-1)-\tfrac13,\qquad W_3(y)=y+1.
+\]
+Consequently
+\[
+ (b+1)V_3(b-1)+b V_3(b)=\tfrac23(b-1)(3b^3-9b^2+8).
+\]
+The cubic changes sign between $5/2$ and $8/3$ and increases there. Since $V_3$ is positive and increasing from $5/2$ onwards, the root $b_3=2.60791288\ldots$ is admissible.
+At this parameter \eqref{eq:constants} gives $K_b^-/K_b=b^3/((b-1)^2(b+1))$.
+There is another root in $(1,3/2)$. It fails the positivity test, since $V_3(2)=-5/6$, and \eqref{eq:root} excludes it.
+At $b=b_3$ write $x=y-b$ and $z=x+1$. A positive pair is
+\[
+ h_{\EE}(y)=z^3+3(b-2)z^2,\qquad
+ h_{\OO}(y)=x^3+3(b-1)x^2+6(b-1)(b-2)x .
+\]
+It vanishes at the respective boundaries, and the residuals in $(\LL+3)h$ are zero and $-2(3b^3-9b^2+8)$.
+
+\subsection{Classification}
+Call a pair of polynomials admissible at $b$ if it is positive above its respective thresholds, vanishes at the thresholds, and solves $(\LL+\lambda)h=0$ there for some real $\lambda$, with the equation understood on the open phase intervals.
+
+\begin{prop}\label{prop:polys}
+An admissible polynomial pair exists exactly at the parameters $b_n$ of Theorem~\ref{thm:both}, with $\lambda=n\ge2$. It is unique up to a positive common factor.
+Moreover $b_n$ is the largest real root of
+\[
+ V_n(b-1)W_n(b)+V_n(b)W_n(b-1)=0 .
+\]
+\end{prop}
+\begin{proof}
+By Proposition~\ref{prop:root} and $\alpha(2)=2$ there is a unique $b_n\ge2$ for each integer $n\ge2$.
+The displayed polynomial has leading coefficient 2. It vanishes at $b_n$ by \eqref{eq:root}, so $b_n$ is algebraic.
+For a larger $b$, Lemma~\ref{lem:zero} gives $\Lambda_b>n$, and another zero would force $\alpha(b)=n$.
+
+At $b_n$ use $h_{\EE}=A+B,\ h_{\OO}=A-B$ with the normalized functions in Proposition~\ref{prop:root}.
+They solve the equations and have the required zeros. For $y>b$ they are twice the tilted free descent masses of the two parities in \eqref{eq:stop}. Both are positive, as a jump-free descent and a one-jump descent have positive probability.
+Also $h_{\EE}(b)=2$. For $b-1<y<b$, integrate
+$(y^{1-n}h_{\EE}(y))'=y^{-n}h_{\OO}(y+1)>0$
+from the zero at $b-1$.
+
+Conversely, take half the sum and half the difference of an admissible pair.
+Both polynomials are nonzero, since $h_{\EE}(b)>0=h_{\OO}(b)$.
+They solve the two scalar equations \eqref{eq:scalar} above $b$, hence as polynomial identities.
+Comparison of leading coefficients forces degrees $\lambda$ and $\lambda-2$, so $\lambda=n$ is an integer at least 2.
+Subtracting a suitable multiple of the monic solution in each equation would leave a polynomial of lower degree, necessarily zero by the same comparison.
+The half-sum is positive on $[b,\infty)$ and thus a positive multiple of $V_n$. Hence $n<\Lambda_b$ by the preceding positivity criterion.
+The two absorbing conditions imply \eqref{eq:root} and determine the ratio of the two multiples.
+\end{proof}
+This completes the proof of Theorem~\ref{thm:both}.
+
+A stronger restriction on the form of the solution singles out $b=2$.
+Suppose $h_{\EE}(y)=(y-b+1)^\lambda$ with $\lambda>0$ and impose both generator equations and continuous vanishing at the two thresholds.
+Writing $x=y-b>0$, the first equation forces $h_{\OO}(y)=x^{\lambda-1}(x+\lambda(b-1))$.
+The second then reads
+\[
+ (x+2)^\lambda=x^\lambda+\lambda b x^{\lambda-1}
+        +\lambda(\lambda-1)b(b-1)x^{\lambda-2}.
+\]
+The coefficients of $x^{\lambda-1}$ and $x^{\lambda-3}$ at infinity give $b=2$ and $\lambda\in\{1,2\}$, respectively. The $\OO$ boundary excludes 1. Thus the single shifted power forces \eqref{eq:h}, whereas Proposition~\ref{prop:polys} allows more general polynomials.
+
+
+\section{Removing the largest-point constraint}\label{sec:deletion}
+\begin{lem}\label{lem:delete}
+With $\kappa=b/(b-1)$ and $0<r<1/\kappa$,
+\begin{equation}\label{eq:delete}
+ J_b(r)=G_b(r)+r\int_{\kappa r}^1\frac{H_b(u)}{u(u-r)}\dd u.
+\end{equation}
+\end{lem}
+\begin{proof}
+Take $q=r/(1-r)$ and separate the configurations in $J_b$ for which $x=p_1>(1+q)/b$.
+With $m=1-x$ and $P'$ the normalized remainder, the even positions of the original partition become odd positions in $P'$, and
+\[
+ B_e(P)-1=m(B_o(P')-1).
+\]
+For $b>2$, a selected point above $(1+q)/b$ need not exceed $1/2$.
+However, a successful odd remainder forces its largest point in the original units to be at most $(m+q)/(b+1)<x$.
+Thus a selection satisfying the two conditions is necessarily the unique largest point.
+Using \eqref{eq:select} the additional probability is exactly
+\[
+ \int_0^{1-(1+q)/b} H_b\left(\frac{q}{q+m}\right)\frac{\dd m}{1-m}.
+\]
+The change $u=q/(q+m)$ proves \eqref{eq:delete}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:remove}]
+The critical value was determined in \eqref{eq:critical}.
+If $\alpha<1$, substitute $u=rz$ in \eqref{eq:delete}, divide by $r^\alpha$ and dominate by a constant times $z^{\alpha-1}/(z-1)$ on $z\ge\kappa$ using \eqref{eq:both}.
+At $\alpha=1$ integrate $K_bu$ directly. The error after multiplication by $r$ is $O_b(r)$ because $u-r\ge u/b$ on the range.
+If $\alpha>1$, divide by $r$ and use $bH_b(u)/u^2$ as an integrable majorant.
+The limit is $M_b(1)=2/(c\Delta_b(1))$ by \eqref{eq:Mellin}.
+The identity $M_b(1)=\E[(B_o-1)^{-1}]$ follows by integrating the indicator over $u\in[1-1/B_o,1]$ with weight $u^{-2}$. There is no atom at $B_o=1$ by \eqref{eq:both}.
+\end{proof}
+
+\subsection{The logarithmic term at every integer exponent}
+The parameters giving polynomial pairs also mark the appearance of logarithms after removing the first inequality.
+
+\begin{cor}\label{cor:integer}
+Suppose $\alpha(b)=n$ is a positive integer, including $b=b_*$ when $n=1$.
+With $0<\epsilon\le\epsilon_b$ and $\epsilon<1$,
+\begin{equation}\label{eq:full}
+ \begin{aligned}
+ J_b(r)&=\sum_{j=1}^{n-1}M_b(j)r^j+K_b r^n\log(1/r)+C_{n,b}r^n+O_{b,\epsilon}(r^{n+\epsilon}),\\
+ C_{n,b}&=K_b^{-}-K_b\sum_{k=1}^{n-1}\frac{\kappa^k}{k}
+            +K_b\frac{\Delta_b''(n)}{2\Delta_b'(n)} .
+ \end{aligned}
+\end{equation}
+Empty sums are zero.
+\end{cor}
+\begin{proof}
+Use the exact decomposition
+\[
+ \frac{r}{u(u-r)}
+ =\sum_{j=1}^{n-1}\frac{r^j}{u^{j+1}}+\frac{r^n}{u^n(u-r)} .
+\]
+The first terms against $H_b$ give $M_b(j)r^j$ minus the omitted integrals on $(0,\kappa r)$.
+Each omitted integral, including its prefactor, is $K_b\kappa^{n-j}r^n/(n-j)+O_b(r^{n+\epsilon})$.
+For the last term, integrate $K_bu^n$ to obtain $K_b r^n\log((1-r)/((\kappa-1)r))$.
+For the remainder $R(u)=H_b(u)-K_bu^n$, replacing $(u-r)^{-1}$ by $u^{-1}$ and extending to zero costs at most
+\[
+ O_{b,\epsilon}\left(r^{n+1}\int_{\kappa r}^1 u^{\epsilon-2}\dd u+
+           r^n\int_0^{\kappa r}u^{\epsilon-1}\dd u\right)=O_{b,\epsilon}(r^{n+\epsilon}).
+\]
+Its contribution is therefore $r^nD_{0,b}$ up to this error.
+Since $\kappa-1=1/(b-1)$, the two logarithmic constants cancel by \eqref{eq:finite}. Adding $G_b(r)$ proves the result.
+\end{proof}
+
+\subsection{Cancellation between consecutive integers}
+\begin{proof}[Proof of Theorem~\ref{thm:cancel}]
+For $\alpha\in(m,m+1)$ use the kernel decomposition in the proof of Corollary~\ref{cor:integer} with $n=m+1$.
+Each term with $1\le j\le m$ loses the integral over $(0,\kappa r)$, which by \eqref{eq:both} contributes
+\[
+ -\frac{K_b\kappa^{\alpha-j}}{\alpha-j}r^\alpha+O_b(r^{\alpha+\epsilon}).
+\]
+In the last integral replace $H_b(u)$ by $K_bu^\alpha$. Since $u-r\ge u/b$, the error is bounded by a constant times
+\[
+ r^{m+1}\int_{\kappa r}^1 u^{\alpha+\epsilon-m-2}\dd u
+       =O_{b,\epsilon}(r^{\alpha+\epsilon}).
+\]
+Put $u=rz$. Extending the resulting integral to infinity costs $O_b(r^{m+1})$ after multiplication by $r^\alpha$. By monotone convergence,
+\[
+ \int_\kappa^\infty \frac{z^{\alpha-m-1}}{z-1}\dd z
+   =\sum_{k=m+1}^\infty\frac{\kappa^{\alpha-k}}{k-\alpha}.
+\]
+Adding $G_b(r)$ proves \eqref{eq:fractional}, including positivity when $m=0$.
+
+For $m\ge1$ write $x=1-1/b$ and put
+\[
+ F(x,\lambda)=\sum_{j\ge0}\frac{x^j}{j+1-\lambda},\qquad
+ B(b,\lambda)=\frac{W_\lambda(b-1)}{W_\lambda(b)}.
+\]
+Then
+\[
+ T(b)=\frac{C(b)}{K_b\kappa^{\alpha-1}}=F(x,\alpha)+B(b,\alpha).
+\]
+The last equality follows from \eqref{eq:constants}. All functions of $b$ here are real analytic on $(b_m,b_{m+1})$ by \eqref{eq:finite} and local uniform convergence.
+At the two endpoints $x$ stays in $(0,1)$. The single singular summand at each end gives limits $-\infty$ and $+\infty$, respectively.
+
+Taking partial derivatives at fixed $\lambda$ and using \eqref{eq:scalar} gives
+\[
+ \partial_b F=\frac{b+(\lambda-1)F}{b(b-1)},\qquad
+ \partial_b B=\frac{(\lambda-1)B}{b(b-1)}-\frac1{b-1}
+               +\frac{B W_\lambda(b+1)}{bW_\lambda(b)} .
+\]
+At $F+B=0$ their sum is strictly positive. Since $\alpha'(b)>0$, it remains to show $F_\lambda+B_\lambda>0$ at each zero along $\lambda=\alpha(b)$.
+Here subscripts denote partial derivatives.
+
+Tilt the law of $S$ by $(b+S)^{\lambda-2}/W_\lambda(b)$ and use $\E_*$ for expectation under this law.
+Write $R=1-1/(b+S)$, $X=R^{\lambda-2}$ and $t=\lambda-m\in(0,1)$.
+By differentiation under the expectation, justified by $R\ge x>0$ and the moments of $S$,
+\[
+ B=\E_*X,\qquad
+ B_\lambda=\E_*[X\log R]+\operatorname{Cov}_*(X,\log(b+S)).
+\]
+Keeping just the terms $j=m-1,m$ gives
+\begin{equation}\label{eq:twoterms}
+ F_\lambda\ge x^{m-1}\left(\frac1{t^2}+\frac{x}{(1-t)^2}\right)
+ \ge x^{m-1}(1+x^{1/3})^3\ge 8x^m.
+\end{equation}
+The middle bound minimizes the expression in parentheses over $t$. The last uses $0<x<1$ and the arithmetic and geometric mean inequality.
+
+\emph{The first interval.}
+We first check $b_*>5/4$. At $z=1/4$ the density of $S$ up to 1 gives
+\[
+ zj(z)\le\tfrac14\left(c\log5+\tfrac45(1-c)\right)<\tfrac13
+         \le(1-z)j(1+z),
+\]
+where the last bound is Jensen's inequality. For the strict bound use $\log5<1.61$ and $c<3/5$, the latter following from $\gamma\ge\sum_{j=1}^8 1/j-\log9>0.515$.
+Now apply \eqref{eq:critical}. Thus $x>1/5$ on the first interval.
+
+When $1<\lambda<2$, the tilt decreases with $S$. For $Y=\log(1+S/b)$ this gives
+$\E_*Y\le\E Y\le\log(1+1/b)$ by the covariance inequality for oppositely monotone functions and Jensen's inequality.
+Since $X,Y\ge0$ and $\log R\ge\log x$,
+\[
+ -B_\lambda\le B(\log\kappa+\E_*Y)
+    \le B\log\frac{b+1}{b-1}<\tfrac52 B .
+\]
+At a zero $B=-F\le 1/t-x/(1-t)$ because only the first summand of $F$ is negative.
+By \eqref{eq:twoterms},
+\[
+ t(F_\lambda+B_\lambda)>
+ \frac1t+\frac{t}{5(1-t)^2}+\frac{t}{2(1-t)}-\frac52>0 .
+\]
+Indeed the function on the right is convex, and its tangent at $1/2$ is $(1+2t)/5$.
+
+\emph{All higher intervals.}
+Now $b\ge2$, $\lambda>2$ and the covariance is nonnegative because both functions increase with $S$.
+Since $R\ge x$ and $X\le1$, we have
+\[
+ -B_\lambda\le\E_*[X\log(1/R)]\le
+ \min\left(\log\kappa,\frac1{\e(\lambda-2)}\right),
+\]
+where the second bound maximizes $s\e^{-(\lambda-2)s}$ for $s\ge0$.
+If $m\le b+1$, then $F_\lambda\ge8x^m\ge8x^{b+1}\ge1>\log\kappa$.
+Indeed $x^b$ increases for $b\ge2$, since $(b\log x)'=1/(b-1)-\log\kappa>0$.
+
+Suppose $m>b+1$. Then $m\ge4$ and $b+2<m+1\le(5/2)(m-2)<\e(\lambda-2)$, so $-B_\lambda<1/(b+2)$.
+To get a matching lower bound for $F_\lambda$, start the free process at $b+1$ and take $h=\log((b+2)/(b+1))$.
+One or more jumps in each of $n$ successive intervals of length $h$ keep the process above $b$, since $\e^{-h}(b+1)>b$, and restore height at least $b+1$ at every endpoint.
+Hence $\Prob_{b+1}(T_b>nh)\ge(b+2)^{-n}$.
+The moment bound of Lemma~\ref{lem:zero} and Jensen's inequality $h\ge1/(b+3/2)$ give
+\[
+ m<\Lambda_b\le\frac{\log(b+2)}h\le(b+3/2)\log(b+2).
+\]
+By Cauchy--Schwarz,
+\[
+ \log\kappa=\int_{b-1}^b\frac{\dd u}u
+ \le\frac1{\sqrt{b(b-1)}}\le\frac1{b-3/5}.
+\]
+It follows that
+\[
+ m\log\kappa<
+ \log(b+2)+\frac{21}{10}\frac{\log(b+2)}{b-3/5}
+ \le \log(b+2)+\log 8 .
+\]
+The quotient in the middle decreases for $b\ge2$, and at 2 the second term equals $\log 8$.
+Thus \eqref{eq:twoterms} gives $F_\lambda\ge8x^m>1/(b+2)$, as required.
+
+Thus $T'(b)>0$ at every zero. The endpoint signs guarantee existence, and two upward simple crossings would force another zero without positive derivative between them. This proves uniqueness. At each such zero $C'(b)=K_b\kappa^{\alpha-1}T'(b)>0$.
+\end{proof}
+
+\subsection{The two kinds of singularity}
+The logarithm and the cancellation have a common interpretation.
+For $Z=H_b,G_b,J_b$ write $\mathcal M Z=\int_0^1 Z(r)r^{-1-\lambda}\dd r$, initially for $0<\lambda<\min(1,\alpha)$.
+With $x,F,B$ as in the preceding proof,
+\begin{equation}\label{eq:factor}
+ \mathcal M J_b=M_b(\lambda)\kappa^{\lambda-1}
+             \bigl(B(b,\lambda)+F(x,\lambda)\bigr).
+\end{equation}
+Indeed, \eqref{eq:exit} and the decomposition in Section~\ref{sec:renew} give
+\[
+ M_b(\lambda)=\frac{b^{\lambda-1}}{cV_\lambda(b)(1-P_b(\lambda))},\qquad
+ \frac{\mathcal M G_b}{M_b(\lambda)}
+   =1-P_b(\lambda)+Q_{\OO}(\lambda)=\kappa^{\lambda-1}B(b,\lambda).
+\]
+Here $1-P_b$ in the quotient accounts for the direct exit, and the last equality is the signed stopping equation.
+For $r\ge x$ the first bound holds automatically, so $J_b=G_b$ there. In \eqref{eq:delete} interchange integrals by positivity and put $r=uz$ to get
+\[
+ \mathcal M(J_b-G_b)
+      = M_b(\lambda)\int_0^x\frac{z^{-\lambda}}{1-z}\dd z
+      = M_b(\lambda)\kappa^{\lambda-1}F(x,\lambda).
+\]
+This proves \eqref{eq:factor}. By \eqref{eq:Mellin}, clearing $W_\lambda(b)$ gives the meromorphic continuation
+\[
+ \mathcal M J_b=
+ \frac{2b^{\lambda-1}}{c}
+ \frac{W_\lambda(b-1)+W_\lambda(b)F(x,\lambda)}
+      {V_\lambda(b-1)W_\lambda(b)+V_\lambda(b)W_\lambda(b-1)} .
+\]
+The series for $F$ converges locally uniformly off the positive integers and the denominator is nonzero at $\lambda=0$.
+
+At a noninteger $\alpha$ the simple pole of $M_b$ is removed precisely when $C(b)=0$.
+At that parameter the continued value is
+\[
+ \left.\mathcal M J_b\right|_{\lambda=\alpha}
+   =-K_b\kappa^{\alpha-1}\partial_\lambda(B+F)\big|_{\lambda=\alpha}<0
+\]
+by the proof of Theorem~\ref{thm:cancel}. This value is outside the convergence domain of the original integral.
+At $\alpha=n\ge1$ the factor $\kappa^{\lambda-1}(B+F)$ has principal part $1/(n-\lambda)$, producing a double pole with leading coefficient $K_b$. The direct estimates above supply the error bounds without any contour shift for this factorization.
+
+\section{Explicit constants for the linear sieve}\label{sec:two}
+\subsection{The return mean at height 2}
+Here $b=2$, $\alpha=2$, $I_2=8$ and $Q_{\EE}(2)=Q_{\OO}(2)=2$.
+To evaluate $\Delta_2'(2)$ we first combine the two $V$ terms. Put $U(t)=\e^{E(t)}(\e^{-t}+\e^{-2t})$.
+Since $E(t)=t-t^2/4+O(t^3)$, one has $U(t)=2-t+O(t^3)$.
+For $1<\Re\lambda<3$,
+\[
+ V_\lambda(1)+V_\lambda(2)=\frac{1}{\Gamma(-\lambda)}
+       \int_0^\infty (U(t)-2+t)t^{-1-\lambda}\dd t .
+\]
+Indeed split at 1 and subtract $2-t$ on $(0,1)$.
+The continued integral of the subtractions there is $-2/\lambda+1/(\lambda-1)$, exactly the negative of the integral of $2-t$ on $(1,\infty)$ in the new strip.
+The derivative of $1/\Gamma(-\lambda)$ at 2 is $-2$.
+An antiderivative of $(U(t)-2+t)/t^3$ is
+\[
+ -\frac{\e^{-t+E(t)}}{t^2}+\frac{\e^{E(t)}}t+\frac1{t^2}-\frac1t .
+\]
+Its limits at zero and infinity are $5/4$ and $1/c$.
+Thus the derivative of the sum of the $V$ terms at 2 equals $-2(1/c-5/4)$.
+
+For $W$ the derivative at 2 is $\E\log(y+S)$.
+By $\psi'(t)=-(1-\e^{-t})\psi(t)/t$ and $(t\psi(t))'=\e^{-t}\psi(t)$,
+\[
+ \E\log\frac{1+S}{2+S}
+ =\int_0^\infty \e^{-t}\psi'(t)\dd t
+ =-1+\int_0^\infty \e^{-t}\psi(t)\dd t=c-1 .
+\]
+The logarithm identity follows by integrating the elementary Laplace representation of $1/(y+S)$ from $y=1$ to 2.
+As $V_2(2)=1/2$ and $W_2=1$, \eqref{eq:Delta} and \eqref{eq:derivatives} give
+\begin{equation}\label{eq:mu}
+ \Delta_2'(2)=-2/c+2+c/2,\qquad
+ \mu_2:=\mu(2)=-2\Delta_2'(2)=4/c-4-c .
+\end{equation}
+Equations~\eqref{eq:constants} and \eqref{eq:finite} now give $K_2=K$, $K_2^-=2K$ and $D_0=-\Delta_2''(2)/(c\Delta_2'(2)^2)$.
+
+\subsection{The linear term for the pure even event}
+By \eqref{eq:Mellin}, $M_2(1)=2j(2)/(cj(1))$.
+For $y>0$ the one-point Mecke formula gives
+\[
+ j(y)+yj'(y)=\E\frac{S}{(y+S)^2}
+   =\int_0^1\E\left[\frac{1}{(y+S+x)^2}\right]\dd x
+   =j(y)-j(y+1).
+\]
+Use $S=V(1+S')$ in distribution, with $V$ the largest Poisson point and $S'$ independent of $V$.
+Given $S'$, the condition $S\le1$ has probability $1/(1+S')$, and on this event the largest normalized part is $1/(1+S')$.
+Thus
+\[
+ j(1)=c,\qquad c\ell_{\rm GD}=\E(1+S')^{-2}=-j'(1)=j(2).
+\]
+For the classical first-moment integral for the largest part see \cite[Proposition 2.2]{Holst} and \cite[Remark 4.3]{MN}.
+Here it gives $M_2(1)=2\ell_{\rm GD}/c$.
+
+As a check independent of differentiating the transform, let $M_i^*=\int \e^t R_i(\dd t)$.
+At tilt 1 the phase pairs $(y-1,y-1)$ and $(j(y),-j(y))$ solve $(\LL+1)\phi=0$.
+For stopping at exit capped by $T$ the free height is bounded up to $T$ by $2+S'+N_T$ as in Lemma~\ref{lem:zero}. The function $j$ is bounded on both phase intervals.
+At time $t$ the free process continued regardless of absorption has marginal law $2\e^{-t}+S$, with all moments uniformly bounded.
+Equations~\eqref{eq:exit} and \eqref{eq:both} and almost sure exit give survival probability $O(\e^{-2t})$.
+For $p>2$, H\"older bounds the unfinished part of the stopped identity by $O(\e^{(-1+2/p)t})$.
+Stopping at exit, the first pair has combined starting mean 4 and exit values 0 and 1. The second has combined starting mean zero.
+Hence $M_{\OO}^*=4$ and $j(1)M_{\EE}^*=j(2)M_{\OO}^*$, in agreement with $M_{\EE}^*=2cM_2(1)$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:tail}]
+In \eqref{eq:full} at $n=b=2$, the missing lower interval costs $2Kr^2$, exactly the leading term of $G_2(r)$.
+The finite coefficient is therefore $D_0$.
+Substituting $r=2v$ gives \eqref{eq:tail}.
+The admissible error exponent follows in Appendix~\ref{sec:explicit}.
+\end{proof}
+
+For orientation, the three coefficients of $v$, $v^2\log(1/v)$ and $v^2$ in the last line of \eqref{eq:tail} are approximately $4.44790769$, $11.11940963$ and $-10.78394819$.
+These values illustrate the exact formulas. No numerical estimate is used in their proof.
+
+
+\section{The all-position problem}\label{sec:single}
+We give a consequence of the same return argument with a single threshold.
+In this section $a$ denotes the parameter of Sarajian and Weingartner, independently of the earlier time shift.
+Let $\omega$ be Buchstab's function, zero below 1, with $u\omega(u)=1$ on $[1,2]$ and $(u\omega(u))'=\omega(u-1)$ for $u>2$.
+Define $\rho_a$ as in \cite[(1)]{SW} by
+\begin{equation}\label{eq:rho}
+ \rho_a(u)=1-\int_0^{(u-1)/(1+a)}
+    \rho_a(v)\,\omega\left(\frac{u-v}{1+av}\right)\frac{\dd v}{1+av}
+ \qquad (u\ge0),
+\end{equation}
+with zero integral when $u\le1$. This defines the function successively on intervals of length one.
+
+\begin{cor}\label{cor:scalar}
+For every fixed $a>0$ the rightmost real zero $-\lambda_a$ of $g_a$ is simple and is the only zero on its vertical line.
+For some $\delta_a>0$,
+\begin{equation}\label{eq:single}
+ \rho_a(u)=\frac{(1+au)^{-\lambda_a}}{g_a'(-\lambda_a)}
+          \left(1+O_a(u^{-\delta_a})\right)
+ \qquad(u\to\infty).
+\end{equation}
+\end{cor}
+
+Theorem 3 of \cite{SW} gives two-sided bounds for all $a>0$, a relative error of order $O_a(u^{-1-\varepsilon_a})$ for $a\ge1$ with $\varepsilon_a>0$, and the relative exponent $2.03$ at the parameters in their Table 2.
+Simplicity at the real zero is included in \cite[Corollary 5]{SW}. The proof of their Lemma 7 allows several poles on the leading line. Once other zeros on that line are excluded, \cite[Lemmas 4 and 5]{SW} would give \eqref{eq:single} by residues. We give a direct renewal proof of both assertions.
+Here the point is a positive relative power for each fixed $a$, including $0<a<1$ outside that table.
+We obtain no uniform lower bound on $\delta_a$ and do not prove their conjectured $2.03$ for all $0<a\le1$.
+
+\begin{proof}
+\emph{Identification of the event.}
+Put $y=1/a>0$ and let $U_y(s)$ be the probability that $yu_i\le 1+\sum_{j>i}u_j$ at every position of $u_i=sp_i$.
+Its first failure, scanning upwards, is well defined on failure since all points at most $1/y$ pass.
+Let $m$ be the total of the successful smaller points.
+All points in the remaining nonempty block exceed $(1+m)/y$.
+Conversely the largest successful point of the smaller configuration is at most $(1+m)/(y+1)$.
+Consequently the split is unique and no further gap condition is needed.
+
+For a finite nonempty block with points above 1 take measure $\prod_j\dd x_j/x_j$ divided by the factorial of the block size, summed over all sizes.
+Its total-mass density is $\omega(u)$, since multiplication by the total and selection of one point give $u\omega(u)=1+\int_0^{u-1}\omega(v)\dd v$ for $u>1$.
+Scaling the lower cutoff to $(1+m)/y$ gives the density $y\omega(y(s-m)/(1+m))/(1+m)$ at block mass $s-m$.
+Apply the multivariate Mecke formula on $(0,T]$ for a bounded range of $s$ below $T$, selecting this block. There are at most $ys$ selected points.
+The total densities of the original and remaining processes both contribute $c/T$, so
+\[
+ 1-U_y(s)=\int_0^s U_y(m)y\,\omega\left(\frac{y(s-m)}{1+m}\right)
+                         \frac{\dd m}{1+m}.
+\]
+The equality first holds almost everywhere. The left side is continuous by the no-ties argument of Section~\ref{sec:exits} with coefficient $y$. In $\log(1+s)$ the right side is the convolution of a bounded function with the locally integrable kernel $t\mapsto y\omega(y(\e^t-1))$ on the half-line, hence continuous by translation continuity in local $L^1$. Thus the equality holds everywhere.
+With $u=ys,\ v=ym$, \eqref{eq:rho} gives $U_y(s)=\rho_{1/y}(ys)$.
+
+\emph{A single return height.}
+Set $d=y+1$, $l=\log(d/y)$ and start scanning at $1/d$ with time $t=\log(dx)$, initial height $d+S'$ and a single exit threshold $y$.
+This start misses no test even for $y<1$, since $yp\le y/d<1$ for every omitted point.
+The proof of Lemma~\ref{lem:exit} with one phase gives the exit law
+\[
+ R(\dd(w+l))=cy\,\rho_{1/y}(y(\e^w-1))\dd w .
+\]
+Indeed the exit position is $(1+s)/y$ and the largest successful point is at most $(1+s)/d$. Take the upper cutoff larger than both $s$ and $(1+s)/y$.
+
+At the first descent to $d$ start a round.
+A jump-free interval of length $l$ gives exit. A jump before then puts the process above $d$, and its next descent to $d$ completes a return.
+Write $P^{\rm s}(\lambda)$ for the weighted return mass.
+By Lemma~\ref{lem:zero} the first-descent and round transforms are finite for real $\lambda<\Lambda_d$.
+Stopping $V_\lambda$ at the end of a round gives
+\begin{equation}\label{eq:scalarreturn}
+ 1-P^{\rm s}(\lambda)=\e^{(\lambda-1)l}\frac{V_\lambda(y)}{V_\lambda(d)}
+ \qquad(0\le\lambda<\Lambda_d).
+\end{equation}
+After multiplication by $V_\lambda(d)$ this extends to $\Re\lambda<\Lambda_d$.
+At $\lambda_0=\Lambda_y=\lambda_{1/y}<\Lambda_d$, the return mass is 1 and its derivative $\mu^{\rm s}$ is positive and finite.
+A single sufficiently early jump at $t$ followed by no jump until return has duration $\log((d+\e^t)/d)$.
+This gives a nonzero absolutely continuous component. In particular $|P^{\rm s}(\lambda_0+i\xi)|<1$ for $\xi\ne0$.
+Since $V_z(d)$ has no zero in $\Re z<\Lambda_d$ by Section~\ref{sec:zero}, \eqref{eq:scalarreturn} and \eqref{eq:SW} prove the asserted simplicity and uniqueness on the line.
+
+Tilt at $\lambda_0$ and apply Lemma~\ref{lem:renew}.
+The initial descent mass is $d^{\lambda_0}/V_{\lambda_0}(d)$ and the exit mass in one round is $\e^{(\lambda_0-1)l}$. Returns take at least $\log(1+1/d)$, and the untilted exit density is nonincreasing after $l$.
+Evaluating at $w+l$ gives the leading constant
+\[
+ \frac{d^{\lambda_0-1}}{cV_{\lambda_0}(d)\mu^{\rm s}}
+ =-\frac{y^{\lambda_0-1}}{c\,\partial_\lambda V_{\lambda_0}(y)}
+ =\frac1{g_{1/y}'(-\lambda_0)}.
+\]
+Here the derivatives follow from \eqref{eq:scalarreturn} and \eqref{eq:SW}.
+An exponential error in $w=\log(1+au)$ gives \eqref{eq:single}.
+\end{proof}
+
+
+\appendix
+\section{An explicit error exponent at the linear threshold}\label{sec:explicit}
+Take $b=2$. We give the strip estimate needed for $\epsilon=10^{-11}$ in Theorem~\ref{thm:tail}. Here $P$ is the tilted return probability measure of Section~\ref{sec:renew}.
+First put $A(y)=y^2-2y+1/2$ and use a common Lyapunov function in the two phases.
+
+For $y\ge2$ let $H$ be the first time the free process from $y$ descends to 2, with $H=0$ at $y=2$.
+In both phases use $V(y)=y^3-12+20A(y)\ge6$. For $r=y-2$,
+\[
+ (\LL+2.01)V=-12.94+3.52r-2.74r^2-0.99r^3<0\qquad(r\ge0).
+\]
+Indeed $3.52r-2.74r^2\le3.52^2/(4\cdot2.74)$.
+Let $U_n$ be the $n$th jump time and $\sigma=H\wedge t\wedge U_n$.
+The stopped generator formula gives
+\[
+ 6\E_y\e^{2.01\sigma}\le \E_y[\e^{2.01\sigma}V(Y_\sigma)]\le V(y).
+\]
+Sending $n$ and then $t$ to infinity by monotone convergence gives $\E_y\e^{2.01H}\le V(y)/6$.
+The initial law integrates $V$.
+In a round the initial wait is at most $\log2$ and the height immediately after a first jump is at most 3.
+Thus both $H$ and the round length $\tau_2$ have exponential moments of order $2.01$.
+
+Let $P^{(2)}$ be the part of $P$ with exactly two jumps and put $k=\e^t$, $a=\e^{t_1}$, $d=\e^{t_2}$.
+For $17/8\le k\le21/8$, the return identity gives $d=2k-2-a$.
+The requirements $1<a<2$ and $a<d<(2+a)/2$ give
+\[
+ a_0=\max(1,(4k-6)/3)<a<k-1.
+\]
+Indeed the second jump must precede the first possible descent to 2 in phase $\OO$.
+Here $d<k$, and in the absence of any further jump the next descent is the return.
+The original density including the last jump-free segment is $\e^{-t}\dd t_1\dd t_2$.
+Multiplying by $\e^{2t}$ and using $\dd t_1\dd t_2=2k\dd a\dd t/(ad)$ gives
+\[
+ \frac{\dd P^{(2)}}{\dd t}
+   =\frac{k^2}{k-1}\log\frac{2k-2-a_0}{a_0}
+   \ \ge\ 4\log(7/6)>0.6.
+\]
+The ratio in the logarithm increases up to $k=9/4$ and then decreases.
+Since $\log(21/17)>0.2$, $P$ dominates density $0.6$ on an interval of length $0.2$.
+Writing $\operatorname{sinc}(u)=\sin(u)/u$ with value 1 at zero, we get, for $|\xi|\ge0.0006$,
+\[
+ 1-|\widehat P(i\xi)|\ge0.12(1-|\operatorname{sinc}(0.1\xi)|)
+ \ge0.12(0.00006)^2/7>6.17\cdot10^{-11}.
+\]
+Here $1-|\operatorname{sinc}(u)|\ge\min(u^2,1)/7$ follows from Taylor's bound up to 1, monotonicity on $[1,\pi]$ and $|\operatorname{sinc}(u)|\le1/|u|$ beyond $\pi$.
+
+Use $V(3)=85$ after the first jump and integrate over its waiting time to obtain
+\[
+ \int\e^{0.01t}P(\dd t)\le\frac{85}6\int_0^{\log2}\e^{1.01u}\dd u<15.
+\]
+Set $\xi_0=2\cdot10^{-11}$. For $0\le r\le \xi_0$ and $m=2,3$ the bound
+$\int t^m\e^{rt}P(\dd t)\le15(m/(\e(0.01-\xi_0)))^m$
+gives $1.1\cdot10^5$ and $2.8\cdot10^7$ as upper bounds, respectively.
+For clarity, $0.577<\gamma<0.578$ follows by bounding $\gamma$ between $H-12\log 2-1/4096$ and $H-12\log 2$, with $H=\sum_{j=1}^{4096}1/j$. For $\log2$ take the first ten terms of $2\sum_{k\ge0}3^{-2k-1}/(2k+1)$ and bound the tail by a geometric series. The exponential series then gives $1.780<1/c<1.783$.
+By \eqref{eq:mu}, $2.5<\mu_2<2.6$, so the tilted first moment is at most $\mu_2+\xi_0(1.1\cdot10^5)<3$.
+Moving horizontally to $-r+i\xi$ costs at most $3\xi_0$ in the transform, less than the gap above.
+For $0<|\xi|\le0.0006$,
+\[
+ \int \e^{rt}\frac{\sin(\xi t)}{\xi}P(\dd t)
+ \ge\mu_2-\xi^2(2.8\cdot10^7)/6>0.
+\]
+Finally $\widehat P(-r)>1$ for $0<r\le \xi_0$, and $\left|\widehat P(z)\right|<1$ for $\Re z>0$.
+This proves the required strip bound by compactness away from zero at low frequencies and the uniform bound at high frequencies (the horizontal estimate holds in either direction).
+The initial descent and exit measures after tilting have moments of order $0.01$ by the same Lyapunov bound.
+The smoothing step of Lemma~\ref{lem:renew} gives $\xi_0/2=10^{-11}$.
+In \eqref{eq:full} the error estimates retain this exponent at $n=2$.
+
+\section{Cycle occupation at height 3}\label{sec:three}
+Keep $b=2$ throughout this appendix, and write $B=B_o$ and $F(v)=H_2(2v)$.
+We give a second evaluation of the odd-event constant, independent of the Mellin derivative in Section~\ref{sec:two}.
+Subscripts 3 on return variables in this appendix refer to a different height at the same parameter $b=2$.
+Use \eqref{eq:h}, extending each component by zero at and below its threshold.
+Record continuous descents through 3 only in phase $\EE$.
+When starting at $(\EE,3)$ omit time zero.
+
+\subsection{A change of path law}
+Start in phase $i$ at height $y>b_i$.
+Change the uniform law of $u$, the exponential of minus the waiting time, to the density
+\begin{equation}\label{eq:htrans}
+ \frac{u^{-2}h_j(1+uy)}{h_i(y)}\ind_{b_i/y<u<1},\qquad j\ne i.
+\end{equation}
+The state after the jump is $(j,1+uy)$.
+For $i=\EE,\OO$ the numerators are respectively $y^2-u^{-2}$ and $y^2$, so both densities integrate to 1.
+Under the new law $\Prob^h$ the probability of no jump by time $a$ is $\e^a h_i(y\e^{-a})/h_i(y)$.
+Its ratios at successive times give the same residual law from the current height, allowing a restart at a descent inside a segment.
+Under the original law send the process to a cemetery state at exit, with $h=0$ there.
+Multiplication of the jump likelihood ratios and the last no-jump ratio gives
+\begin{equation}\label{eq:path}
+ \frac{\dd\Prob^h}{\dd\Prob}\bigg|_t
+   =\e^{2t}h_{i_t}(Y_t)/h_i(y).
+\end{equation}
+Indeed, the product stopped at the $n$th jump bounds the new probability of $n$ jumps by time $t$ by
+$\e^{2t}(y+n)^2\Prob(N_t\ge n)/h_i(y)$.
+This tends to zero, ruling out explosion and justifying summation over finite paths.
+Thus \eqref{eq:path} is a density martingale, valid also at bounded stopping times.
+
+From $(\EE,y)$ let $q$ be the height just before the first jump and $z$ the height just after the second.
+Changing variables in \eqref{eq:htrans} gives their joint density
+\begin{equation}\label{eq:pair}
+ \frac{y}{(y-1)^2}\frac{q+1}{q^2}\dd q\dd z,\qquad
+ 1<q<y,\quad 3<z<q+2 .
+\end{equation}
+For $y>3$ the pair is completed before the next recorded descent precisely when $q>3$, up to a null event.
+Write $K'$ for the corresponding substochastic operator.
+Given $q$, the mean of $z$ is $(q+5)/2$.
+For $V(y)=y$,
+\[
+ \frac{K'V(y)}y\le\frac{(y-3)(y+5)}{2(y-1)^2}\le\frac34 .
+\]
+For the first inequality integrate $(1-q^{-2})(q+5)/2$ over $(3,y)$ and divide by $(y-1)^2$.
+The second reduces to $(y-5)^2+8\ge0$.
+Iteration bounds the probability of completing at least $n$ pairs before the descent by $(y/3)(3/4)^n$.
+Starting at 3 we first complete one pair, reaching height at most 5.
+Each pair takes time
+\[
+ \log(y/z)+\log(1+1/q)+\log(z/(z-1)).
+\]
+The last two terms sum to at most $\log3$, and the first terms telescope with the final descent.
+Consequently both the cycle duration $\tau_3$ and its jump count have positive exponential moments.
+After one pair the conditional probability of a jump-free return is $4z/[3(z-1)^2]$.
+In that case the derivative of the duration, including $\log(z/3)$, with respect to $z$ is $-1/(z(z-1))<0$.
+The return law $P_3$ thus has a nonzero absolutely continuous component.
+
+Starting at $2+S'$ in phase $\OO$, a single jump takes the process to $\EE$ above 3.
+In phase $\EE$ below 3 we first complete a pair. Above 3 apply the geometric bound directly.
+Each initial wait is at most $\log(y/b_i)$ from its starting height $y$.
+From $(\EE,y)$ above 3 the time to the recorded descent is at most $\log(y/3)+n\log3$ for $n$ completed pairs.
+Define
+\[
+ T_3=\inf\{t>0:i_t=\EE,\ Y_t=3\},\qquad
+ \eta_3(C)=\sum_{i\in\{\EE,\OO\}}\E\!\left[h_i(2+S')\Prob^h_{i,2+S'}(T_3\in C)\right].
+\]
+The geometric bound and the moments of $S'$ give a positive exponential moment for $\eta_3$.
+The initial mass is $\mass{\eta_3}=\E[h_{\EE}(2+S')+h_{\OO}(2+S')]=8$ by the first two moments of $S'$.
+
+\subsection{Recovering the renewal measure}
+On the original unit interval let
+$D=\sup_{i\ {\rm odd}}(2x_i-\sum_{j>i}x_j)$.
+For $0<\delta<2$ scan from $\delta/2$ to 1 with $\delta$ in place of 1 in the numerator of the height.
+Scaling leaves the initial law and dynamics unchanged. The time horizon is $L=\log(2/\delta)$.
+Take an interval $I\subset(1,3)$ with $\inf I>3\e^{-L}$.
+The event $D\le\delta,\ S+\delta\in I$ corresponds, summed over initial phases, to survival ending in phase $\EE$ with height in $I$.
+Indeed after a descent in $\OO$ to 2 the next point would fail, or the terminal phase would be wrong.
+After a descent in $\EE$ to 1 the next jump would land below the $\OO$ threshold, and without another jump the terminal height would be too small.
+Conversely survival ensures success at every jump, and the terminal phase fixes the rule at the largest point.
+
+Let $\UU_3=\eta_3*\sum_{j\ge0}P_3^{*j}$.
+Every jump into $\EE$ ends above 3. A path starting below 3 with no jumps cannot end in $I$ since $\inf I>3\e^{-L}$.
+Hence a contributing path has a last recorded descent at some $t\le L$ with no subsequent jump and terminal height $y=3\e^{t-L}$.
+Apply the Markov property at the $n$th recorded descent, require no further jump before $L$, and sum the resulting disjoint events over $n\ge1$.
+This avoids treating the last descent before $L$ as a stopping time.
+Under $\Prob^h$ the last segment contributes $\e^{L-t}h_{\EE}(y)/4$.
+Inverting \eqref{eq:path} contributes $\e^{-2L}/h_{\EE}(y)$, with the initial $h$ already included in $\eta_3$.
+Since $\e^{-2L}/4=\delta^2/16$,
+\begin{equation}\label{eq:last}
+ \Prob(D\le\delta,\ S+\delta\in I)
+   =\frac{\delta^2}{16}\int_{3\e^{t-L}\in I}\e^{L-t}\UU_3(\dd t).
+\end{equation}
+Extend the process to $(0,3]$.
+In the extended event $3x_1\le S+\delta<3$, forcing the added interval to be empty.
+This multiplies the original probability by $1/3$.
+For $y\in I$ we have $y>3\e^{-L}=3\delta/2$, so $s=y-\delta\in(0,3)$.
+The extended total has density $c/3$ there, and $D\le\delta$ is equivalent to $B-1\le\delta/s$, of conditional probability $F(\delta/(2y))$.
+The two factors $1/3$ cancel, and the left side of \eqref{eq:last} is $c\int_I F(\delta/(2y))\dd y$.
+Use $\dd y=y\dd t$ and, for each $t>0$, choose $t<L<t+\log3$ to compare the measures in a neighborhood of $t$. We get
+\begin{equation}\label{eq:uid}
+ \UU_3(\dd t)=12c\,\e^{2t}F(\e^{-t}/3)\dd t\qquad(t>0).
+\end{equation}
+The identity retains the density of the total mass. In particular a jump-free descent from an initial height above 3 in phase $\EE$ is already included in the first passage law.
+For comparison, a pure even test would allow one point in $(2.39,2.41)$ and remaining total below $0.004$ on $(0,3]$ at $\delta=0.01$.
+This event has positive probability and passes all even tests with additive allowance $\delta$, with $2<S+\delta<3$ and the added interval occupied.
+The empty-interval argument used here depends on the odd test at the largest point.
+
+\subsection{A second calculation of the mean}
+Write $\mu_3=\E^h_{\EE,3}\tau_3$.
+Use the cycle occupation measures and their reweighted densities
+\[
+ \pi_i(I)=\E^h_{\EE,3}\int_0^{\tau_3}\ind_{\{i_t=i,\ Y_t\in I\}}\dd t,\qquad
+ d_i(y)\dd y=\frac4{3 h_i(y)}\pi_i(\dd y)\quad(y>b_i).
+\]
+Thus $\sum_i\mass{\pi_i}=\mu_3$.
+From height $Y$ a segment contributes conditional occupation density
+$Yh_i(y)/(h_i(Y)y^2)$ for $b_i<y<Y$ before any cutoff at 3, by the no-jump probability.
+All $\EE$ segments except the initial one stop at 3 if they get there.
+Thus for $1<y<3$ only the initial segment contributes in phase $\EE$, giving $d_{\EE}(y)=1/y^2$.
+
+All $\EE$ segments start at $Y\ge3$ with $Y/h_{\EE}(Y)\le3/4$.
+By \eqref{eq:pair} the conditional expectation of $(q+1)/h_{\OO}(q+1)$ for the next $\OO$ segment, counted only if reached, is bounded by
+\[
+ \frac{Y}{h_{\EE}(Y)}\int_1^Y\frac{q+1}{q^2}\dd q=O(1).
+\]
+Heights through the $n$th pair are at most $3+2n$, and the probability of reaching it decays geometrically.
+Thus $d_i$ have moments of all orders and are bounded near the thresholds.
+
+For smooth test functions $\phi_i$ compactly supported above their thresholds, the transformed generator applied to $\phi_i/h_i$ gives
+$(-y\phi_i'+\phi_i+\phi_j(y+1))/h_i$.
+Extend the quotients by zero near the thresholds.
+Stop the cycle also at time $n$, at jump $n$, or at distance $1/n$ from the current threshold, whichever comes first.
+There are almost surely finitely many jumps in a cycle and each segment ends strictly above its threshold.
+The test quotients are bounded and the generator terms are absolutely integrable in expectation by the bounds on $d_i$.
+Dominated convergence therefore permits removal of the cutoffs.
+The initial and terminal states agree, so the expected integral of the generator is zero.
+Integrating by parts gives $y d_i'+2d_i=-d_j(y-1)$ on the open phase interval, extending each density by zero below its threshold.
+In particular $y^2d_i$ is locally absolutely continuous above its threshold with a right trace there and there is no source at 3.
+On the whole line, in distributions,
+\begin{equation}\label{eq:bal}
+ y d_i'+2d_i+d_j(y-1)=b_i d_i(b_i+)\delta_{b_i}.
+\end{equation}
+Integrate against a smooth cutoff equal to 1 on $[0,R]$, vanishing above $2R$ and with derivative $O(1/R)$.
+Let $R\to\infty$. Both left sides integrate to $\int(d_{\EE}+d_{\OO})$.
+The $\EE$ source has mass 1, so $2d_{\OO}(2+)=1$ as well.
+
+This identifies the densities with familiar sieve functions.
+Let $U=F_{\rm lin}/(2\e^\gamma)$ and $L_0=f_{\rm lin}/(2\e^\gamma)$ for the linear sieve functions of \cite[Theorem 2.10, (2.5)]{LS}.
+Then $U(y)=1/y$ for $1\le y\le3$, $L_0(y)=0$ up to 2, and
+$(yU)'=L_0(y-1)$ for $y>3$, $(yL_0)'=U(y-1)$ for $y>2$.
+Differentiate on the open intervals.
+The pair $-U',L_0'$ satisfies the same equations as $d_{\EE},d_{\OO}$ with the same initial data, including $L_0'(2+)=1/2$.
+Successive integration on intervals of length one proves equality almost everywhere.
+Here $-U'$ and $L_0'$ are ordinary derivatives on the respective phase intervals, extended by zero below them.
+
+The same functions occur directly in Iwaniec \cite[p.~189, (6.1)--(6.2)]{Iwaniec}.
+At sieve dimension $\varkappa=1$ and $\beta=2$, his initial values are
+$y^2Q^+(y)=1/2$ up to 3 and $y^2Q^-(y)=1$ up to 2.
+His continuation equations give
+\[
+ d_{\EE}(y)=2Q^+(y)\quad(y>1),\qquad d_{\OO}(y)=2Q^-(y)\quad(y>2)
+\]
+almost everywhere. Indeed the first equality holds up to 3 by the initial segment, and the second starts with $d_{\OO}(2+)=1/2$. The delayed equations then agree successively. These equalities on the open phase intervals give a cycle occupation interpretation of the classical functions. Our zero extensions below the thresholds serve only in \eqref{eq:bal}.
+
+Let $A_0,H_0$ be the Laplace transforms of $d_{\EE}+d_{\OO},d_{\EE}-d_{\OO}$.
+Transforming \eqref{eq:bal} gives
+\[
+ -t A_0'+(1+\e^{-t})A_0=\e^{-t}+\e^{-2t},\qquad
+ -t H_0'+(1-\e^{-t})H_0=\e^{-t}-\e^{-2t}.
+\]
+The bounded solutions are
+\[
+ A_0=c^{-1}t^2\psi(t)+\e^{-t}-t,\qquad
+ H_0=\e^{-t}+t-c/\psi(t).
+\]
+Substitution verifies the equations.
+Since $(E(t)-\log t)'=-\e^{-t}/t$, we have $E(t)=\log t+\gamma+O(\e^{-t}/t)$ for $t\ge1$, proving boundedness.
+The homogeneous solutions are multiples of $t^2\psi(t)$ and $1/\psi(t)$, respectively, each growing linearly at infinity.
+Thus boundedness gives uniqueness.
+By the definition of occupation,
+\[
+ \frac43\mu_3=A_0''(0)+2A_0'(0)+\frac{A_0(0)+H_0(0)}2
+            =2/c-2-c/2.
+\]
+Use \eqref{eq:uid} in Lemma~\ref{lem:renew} with $\eta=\eta_3,\ P=P_3,\ Q=\delta_0,\ \nu_0=0$.
+For some $\epsilon>0$ this gives
+\[
+ F(v)=\frac6{c\mu_3}v^2+O(v^{2+\epsilon}),\qquad
+ \mu_3=\frac32(1/c-1-c/4).
+\]
+This recovers the first line of \eqref{eq:tail} with a qualitative power saving.
+
+\subsection{The relation between the two return states}
+From $(\EE,2)$ use \eqref{eq:path} at $\tau_2\wedge n$, restricted to returns by time $n$.
+Both endpoint values of $h$ are 1.
+Send $n\to\infty$. Since $\mass P=1$, the transformed first positive return time to this state has exactly law $P$ from Section~\ref{sec:renew}.
+The path must first complete a pair of jumps, landing in $\EE$ above 3, and must visit $(\EE,3)$ before returning to $(\EE,2)$.
+From $(\EE,3)$ the probability of descending to 2 without a jump is
+\[
+ p=\e^{\log(3/2)}h_{\EE}(2)/h_{\EE}(3)=3/8 .
+\]
+If a jump intervenes, a return to $(\EE,3)$ must precede the visit to $(\EE,2)$.
+Let $m_{23},m_{32}$ be the mean passage times in the indicated directions between the two $\EE$ states.
+The strong Markov property and $\mu_2<\infty$ imply that both are finite and $m_{23}+m_{32}=\mu_2$.
+Write $d$ for the mean time from 3 to the earlier of a visit to 2 and a positive return to 3, always in $\EE$.
+Then $m_{32}=d+(1-p)m_{32}$ and $\mu_3=d+p m_{23}$.
+Consequently $\mu_3=3\mu_2/8$. No independence between the cycle duration and the visit to 2 is assumed.
+
+
+\section{First failure and the single-rule comparison}\label{sec:failure}
+For this comparison put $b=2$, $B=B_o$, $F(v)=H_2(2v)$, $f(w)=H_2(\e^{-w})$ and $g(w)=G_2(\e^{-w})$.
+Use $s=\e^w-1$ and $u_i=sp_i$. We recall the block density calculation in Section~\ref{sec:single}, now keeping track of parity.
+For nonempty finite configurations with all points greater than 1, give configurations of size $k$ the measure $\prod_{j=1}^k\dd x_j/x_j$ divided by $k!$.
+Let $\omega(y)$ be the total-mass density and $a(y)$ the density for odd sizes minus that for positive even sizes.
+Both vanish below 1. Multiplying the density by the sum of the point sizes and singling out one point gives
+\[
+ y\omega(y)=1+\int_0^{y-1}\omega(u)\dd u,\qquad
+ ya(y)=1-\int_0^{y-1}a(u)\dd u\qquad(y>1).
+\]
+Thus $\omega$ is Buchstab's function and $a(y)=\rho(y-1)/y$ for $y>1$, with $\rho$ the ordinary Dickman function.
+Indeed $1-\int_0^x a(u)\dd u$ satisfies Dickman's initial condition and delay equation.
+These kernels are $\omega_1$ and $-\omega_{-1}$ in \cite[(2.1)]{TW}. Compare also the scalar convolution in \cite[(5.6)]{TW}.
+With the normalization in Section~\ref{sec:three}, the sieve equations give $U+L_0=\omega$ and $U-L_0=a$ for $y>1$ by the same successive integration.
+
+Set $Z_{b,\pm}(w)=b(\omega\pm a)(b(\e^w-1))/2$ for the two test coefficients $b=1,2$.
+The plus sign counts odd sizes and the minus sign positive even sizes.
+We have the half-line convolution equations
+\begin{equation}\label{eq:fail}
+ 1-f=Z_{2,+}*g+Z_{1,-}*f,\qquad
+ 1-g=Z_{2,-}*g+Z_{1,+}*f .
+\end{equation}
+
+At fixed total $s$, find the first failure scanning upwards.
+This is well-defined if any test fails, since points at most $1/2$ all pass.
+Let $r$ be the mass of the successful smaller configuration.
+If the failed test is $bp>1+r$, all remaining large points exceed $(1+r)/b$.
+For the reverse construction separation is immediate when $b=1$.
+When $b=2$, the largest point of the successful smaller configuration passes at least the weak test and so is at most $(1+r)/2$.
+
+Take any bounded interval of positive totals and $T$ larger than its upper endpoint.
+In the process on $(0,T]$, expand over the set of large points by multivariate Mecke \cite[(1.9)--(1.10)]{Last}, dividing the ordered distinct $k$-tuples by $k!$.
+Each failed configuration has a unique such set and $k\le2s$.
+The total densities for the remainder and the original configuration are both $c/T$ on their respective ranges.
+Success of the remainder already enforces separation, so there is no extra empty-interval probability.
+The density for the mass $s-r$ of the large points is
+$b(\omega\pm a)(b(s-r)/(1+r))/(2(1+r))$.
+Use $\dd\log(1+r)$ as integration element.
+For a strong start and odd $k$ the failed test is strong and the remainder starts weak. For even $k$ these two roles are reversed.
+Interchange the roles for a weak start.
+Comparison of total densities gives \eqref{eq:fail} almost everywhere.
+Local integrability of the kernels and continuity and boundedness of $f,g$ make the convolutions continuous, giving equality everywhere.
+
+\subsection{An exact interval}
+For $s\le1/2$ we have $f=1$, and for $s\le1$ we have $g=1$.
+For $1/2<s\le3/2$ the first equation has no even contribution and only one point in the odd term. The arguments of $g$ lie in its constant range.
+Thus
+\[
+ f(\log(1+s))=1-\int_{\log(3/2)}^{\log(1+s)}
+                     \frac{\dd u}{\e^u-1}=1-\log\frac{3s}{1+s}.
+\]
+Equivalently $F(v)=1-\log(3-6v)$ for $1/5\le v\le1/3$.
+As a check, the terms of $B$ for $i\ge3$ are at most $1+2/i\le5/3$.
+Only the largest point matters in this range, with cutoff $z=1/(3-6v)>1/2$.
+The largest-point decomposition gives
+$\Prob(x_1/S>z\mid S\le1)=\int_0^{1/z-1}(1+u)^{-1}\dd u=-\log z$.
+
+
+\subsection{Intersection and union}
+Let $\mathcal F_w,\mathcal G_w$ be the events defining $f(w),g(w)$ on the same partition.
+The intersection is the all-position event of Section~\ref{sec:single} with coefficient 2, because either test sequence imposes the strong test on the positions where the other sequence imposes a weak test.
+Thus
+\[
+ \Prob(\mathcal F_w\cap\mathcal G_w)
+ =\rho_{1/2}(2(\e^w-1))
+ \sim C_{1/2}\e^{-\lambda_{1/2}w}.
+\]
+The values $\lambda_{1/2}=2.46206\ldots$ and $C_{1/2}=3.7815\ldots$ are quoted from \cite[Theorem 3, (2) and Table 2]{SW}.
+The all-weak probability is $\rho_1(\e^w-1)\sim\e^{-w}/(1-c)$.
+To see the smaller order of this intersection independently of numerical zero locations, apply Lemma~\ref{lem:exit} with a single phase and threshold 2, starting at $1/2$.
+The exit time is the free initial descent $T_2$ from $2+S'$.
+The same no-further-point factor and change of scale give
+\[
+ \Prob(T_2\in\dd w)=2c\,\rho_{1/2}(2(\e^w-1))\dd w .
+\]
+By \eqref{eq:average} and \eqref{eq:stop}, $\E\e^{2T_2}=8$.
+Hence $\int_0^\infty\e^{2w}\rho_{1/2}(2(\e^w-1))\dd w=4/c$.
+Integrating the $2.01$ moment of Appendix~\ref{sec:explicit} over $[w-1,w]$ and using monotonicity shows that the intersection has probability $O(\e^{-2.01w})$.
+
+Theorem~\ref{thm:tail} and inclusion--exclusion give the union estimate, while the sharper scalar estimate gives the conditional asymptotic. Explicitly,
+\[
+ \Prob(\mathcal F_w\cup\mathcal G_w)=3K\e^{-2w}+O(\e^{-(2+\epsilon)w}),\qquad
+ \Prob(\mathcal G_w\mid\mathcal F_w)
+ \sim \frac{C_{1/2}}{K}\e^{-(\lambda_{1/2}-2)w},
+\]
+with $\epsilon=10^{-11}$.
+Thus conditioning on either alternating rule leaves a vanishing probability of passing the other.
+
+\begin{thebibliography}{11}
+\raggedright
+\bibitem{ABT} R. Arratia, A. D. Barbour and S. Tavar\'e.
+The Poisson--Dirichlet distribution and the scale-invariant Poisson process.
+\emph{Combin. Probab. Comput.} \textbf{8} (1999), 407--416. \doi{10.1017/S0963548399003910}.
+\bibitem{BCF} J.-B. Bardet, A. Christen and J. Fontbona.
+Quantitative exponential bounds for the renewal theorem with spread-out distributions. \arxiv{1504.06184v3}.
+\bibitem{BFJ} V. Bernal, D. Flores and A. Jaramillo.
+Attenuated Poisson Dirichlet approximations for divisibility configurations. \arxiv{2606.30349v1}.
+\bibitem{Bradley} D. M. Bradley.
+A pair of difference differential equations of Euler--Cauchy type.
+\emph{Trans. Amer. Math. Soc.} \textbf{355} (2003), 4985--5002.
+\doi{10.1090/S0002-9947-03-03223-9}. \arxiv{math/0310077}.
+\bibitem{BN} K. Borovkov and A. Novikov.
+On exit times of L\'evy-driven Ornstein--Uhlenbeck processes. \arxiv{0709.1746v1}.
+\bibitem{GHP} A. Gnedin, C. Haulk and J. Pitman.
+Characterizations of exchangeable partitions and random discrete distributions by deletion properties. \arxiv{0909.3642v2}.
+\bibitem{GKLP} D. Grahovac, A. Kovtun, N. N. Leonenko and A. Pepelyshev.
+Dickman type stochastic processes with short- and long-range dependence. \arxiv{2408.11521v2}.
+\bibitem{Handa} K. Handa. The two-parameter Poisson--Dirichlet point process.
+\emph{Bernoulli} \textbf{15} (2009), 1082--1116. \arxiv{0705.3496v3}.
+\bibitem{Holst} L. Holst. The Poisson--Dirichlet distribution and its relatives revisited. Preprint, Royal Institute of Technology, Stockholm, 2001.
+\bibitem{IT} IT. Unrestricted block separation in scale-invariant Poisson processes: a threshold extension of Dickman theory. Zenodo preprint, 2026. \doi{10.5281/zenodo.25239111}.
+\bibitem{Iwaniec} H. Iwaniec. Rosser's sieve. \emph{Acta Arith.} \textbf{36} (1980), 171--202. \doi{10.4064/aa-36-2-171-202}.
+\bibitem{JOT} L. F. James, P. Orbanz and Y. W. Teh.
+Scaled subordinators and generalizations of the Indian buffet process. \arxiv{1510.07309v1}.
+\bibitem{Last} G. Last. Stochastic analysis for Poisson processes.
+\arxiv{1405.4416v1}, 2014.
+\bibitem{LS} J. D. Lichtman. A modification of the linear sieve, and the count of twin primes. \arxiv{2109.02851v2}, 2024.
+\bibitem{MN} J. R. G. Mendon\c{c}a and L. J. Negret.
+On the Golomb--Dickman constant under Ewens sampling. \arxiv{2603.23175v3}.
+\bibitem{Novikov} A. Novikov. Martingales and first-passage times for Ornstein--Uhlenbeck processes with a jump component. \emph{Theory Probab. Appl.} \textbf{48} (2004), no.~2, 288--303. \doi{10.1137/S0040585X97980403}. Russian original, \emph{Teor. Veroyatnost. i Primenen.} \textbf{48} (2003), no.~2, 340--358. \href{https://www.mathnet.ru/eng/tvp288}{Math-Net.Ru tvp288}.
+\bibitem{SW} G. Sarajian and A. Weingartner.
+An extension of smooth numbers: multiple dense divisibility.
+\emph{J. Number Theory} \textbf{280} (2026), 278--317.
+\doi{10.1016/j.jnt.2025.08.013}. \arxiv{2504.02699v2}.
+\bibitem{TW} G. Tenenbaum and A. Weingartner.
+An Erd\H{o}s--Kac theorem for integers with dense divisors. \arxiv{2211.05819v3}.
+\bibitem{Wheeler} F. S. Wheeler. Two differential-difference equations arising in number theory.
+\emph{Trans. Amer. Math. Soc.} \textbf{318} (1990), 491--523. \doi{10.1090/S0002-9947-1990-0963247-X}.
+\end{thebibliography}
+\end{document}
